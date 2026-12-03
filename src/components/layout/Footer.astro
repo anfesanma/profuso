@@ -2,28 +2,32 @@
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="fixed bottom-0 z-20 w-full border-t-2 bg-gray-900/95 backdrop-blur-xl border-gray-800">
-  <div class="grid grid-cols-2 lg:grid-cols-3 items-center gap-4 h-16 md:h-20 lg:h-24 px-4 md:px-8 lg:px-12 xl:px-16 max-w-screen-2xl mx-auto">
+<footer class="vx-footer">
+  <div class="container">
+    <div class="vx-footer__grid">
+      <div>
+        <img class="vx-footer__mark" src="/profuso-text.webp" alt="PROFUSO" width="236" height="34" />
+        <p>Soluciones integrales para proyectos industriales, urbanos y rurales.</p>
+      </div>
 
-    <!-- Logo -->
-    <a href="/#hero" class="flex items-center">
-      <img 
-        src="/sociedades-bic.webp" 
-        alt="Sociedades BIC"
-        class="h-10 md:h-12 lg:h-14 xl:h-16 w-auto transition-transform hover:scale-105"
-      />
-    </a>
+      <nav aria-label="Secciones">
+        <ul>
+          <li><a href="/#projects">Proyectos</a></li>
+          <li><a href="/#services">Servicios</a></li>
+          <li><a href="/#about">Nosotros</a></li>
+          <li><a href="/#contact">Contacto</a></li>
+          <li><a href="/#pqrs">PQRs</a></li>
+        </ul>
+      </nav>
 
-    <!-- Slogan -->
-    <div class="hidden lg:flex flex-col text-center text-sm xl:text-base leading-relaxed">
-      <p class="text-gray-200">Soluciones integrales para proyectos</p>
-      <p class="text-gray-200">industriales, urbanos y rurales.</p>
+      <div class="vx-footer__bic">
+        <img src="/sociedades-bic.webp" alt="Sociedad BIC" />
+      </div>
     </div>
 
-    <!-- Copyright -->
-    <div class="text-xs md:text-sm lg:text-base text-right leading-relaxed">
-      <p class="text-gray-100">© {currentYear} <span class="font-bold text-white">PROFUSO</span></p>
-      <p class="text-gray-400 text-xs md:text-sm">Todos los derechos reservados</p>
+    <div class="vx-footer__legal">
+      <span>© {currentYear} PROFUSO</span>
+      <span>Todos los derechos reservados</span>
     </div>
   </div>
 </footer>

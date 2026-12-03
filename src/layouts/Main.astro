@@ -1,8 +1,9 @@
 ---
-import "../styles/global.css";
+import "../styles/vantage.css";
 import Header from "@components/layout/Header.astro";
 import Footer from "@components/layout/Footer.astro";
 import Maintenance from "@components/Maintenance.astro";
+import ChatWidget from "@components/ChatWidget";
 
 import { ClientRouter } from "astro:transitions";
 
@@ -37,10 +38,16 @@ const maintenanceMode = (process.env.MAINTENANCE_MODE || import.meta.env.MAINTEN
 
     <ClientRouter />
 
-    <!-- Inter Font -->
+    <!-- Geologica (con esquinas afiladas, eje SHRP) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="prepreconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet" />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      document.addEventListener("astro:after-swap", function () {
+        document.documentElement.classList.add("js");
+      });
+    </script>
 
     <!-- Favicons -->
     <link rel="icon" href="/favicon.ico" />
@@ -48,17 +55,7 @@ const maintenanceMode = (process.env.MAINTENANCE_MODE || import.meta.env.MAINTEN
 
     <meta name="color-scheme" content="dark" />
   </head>
-  <body 
-    class="
-      font-[Inter]
-      min-h-screen
-      flex flex-col
-      bg-background text-foreground
-      antialiased 
-      selection:bg-primary selection:text-primary-foreground
-      overflow-x-hidden
-    "
-  >
+  <body>
     {maintenanceMode ? (
       <Maintenance />
     ) : (
@@ -67,14 +64,15 @@ const maintenanceMode = (process.env.MAINTENANCE_MODE || import.meta.env.MAINTEN
 
         <a href="#main-content" class="sr-only focus:not-sr-only">Saltar al contenido</a>
 
-        <main 
-          id="main-content" 
-          class="flex-1 flex flex-col w-full pb-16"
-        >
+        <main id="main-content">
           <slot />
         </main>
 
         <Footer />
+        <ChatWidget client:only="react" />
+        <script>
+          import "@scripts/scroll-animations";
+        </script>
       </>
     )}
   </body>

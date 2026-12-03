@@ -1,0 +1,329 @@
+# 🌐 Chat Widget PROFUSO — Especificación para Frontend
+
+> Construir un chat widget flotante multimodal para el sitio web de PROFUSO (Astro + React + Tailwind CSS v4).
+
+---
+
+## 🎯 Objetivo
+
+Chat widget flotante en la esquina inferior derecha que se conecta por WebSocket a un agente de IA. Debe ser minimalista, bonito, responsive y manejar mensajes multimodales (texto, imágenes, audio, video, documentos).
+
+**Stack del proyecto**: Astro 5, React 18, Tailwind CSS v4, TypeScript, pnpm.
+
+---
+
+## 🔌 WebSocket — Protocolo completo
+
+### Conexión
+
+```
+URL: wss://agente-ia.profuso.co/ws/chat?token={TOKEN}&sessionId={opcional}
+```
+
+**Variables de entorno Astro:**
+
+```bash
+# .env
+PUBLIC_CHAT_WS_URL=wss://agente-ia.profuso.co/ws/chat
+PUBLIC_CHAT_TOKEN=6159b7cbb747eb782efe046dafa49279fc20a8111701e7a8f2e2008ab132fada
+```
+
+```typescript
+const WS_URL = import.meta.env.PUBLIC_CHAT_WS_URL;
+const TOKEN = import.meta.env.PUBLIC_CHAT_TOKEN;
+```
+
+### Integración Astro
+
+El widget debe ser un componente React con `client:only="react"` (WebSocket es client-side only):
+
+```astro
+---
+// En el layout principal o página
+---
+<ChatWidget client:only="react" />
+```
+
+---
+
+### Evento de conexión exitosa
+
+Al conectar, el servidor envía inmediatamente:
+
+```json
+{
+  "type": "connected",
+  "sessionId": "a1b2c3d4e5f6a1b2c3d4e5f6",
+  "content": "Conectado al chat de PROFUSO",
+  "timestamp": "2026-03-04T08:42:28.000Z"
+}
+```
+
+**Guardar `sessionId` en `sessionStorage`** para reconectar la misma sesión si el usuario navega entre páginas.
+
+### Error de autenticación
+
+```json
+{ "type": "error", "content": "Token de autenticación inválido", "timestamp": "..." }
+```
+
+Cierra conexión con código `4001`. NO reconectar en este caso.
+
+---
+
+## 📤 Mensajes del Cliente → Servidor
+
+Enviar como `ws.send(JSON.stringify(msg))`.
+
+### Texto
+
+```json
+{ "type": "text", "content": "Hola, quiero información sobre energía solar" }
+```
+
+### Imagen
+
+```json
+{
+  "type": "image",
+  "data": "<base64-sin-prefijo>",
+  "mimetype": "image/png",
+  "caption": "Foto del terreno"
+}
+```
+
+### Audio (grabación de voz)
+
+```json
+{
+  "type": "audio",
+  "data": "<base64-sin-prefijo>",
+  "mimetype": "audio/webm"
+}
+```
+
+### Video
+
+```json
+{
+  "type": "video",
+  "data": "<base64-sin-prefijo>",
+  "mimetype": "video/mp4",
+  "caption": "Video del sitio"
+}
+```
+
+### Documento
+
+```json
+{
+  "type": "document",
+  "data": "<base64-sin-prefijo>",
+  "mimetype": "application/pdf",
+  "fileName": "plano-proyecto.pdf"
+}
+```
+
+### Campos
+
+| Campo | Tipo | Requerido | Descripción |
+|---|---|---|---|
+| `type` | `"text" \| "image" \| "audio" \| "video" \| "document"` | ✅ | Tipo de mensaje |
+| `content` | `string` | ✅ solo `text` | Texto del mensaje |
+| `data` | `string` (base64 sin prefijo `data:...;base64,`) | ✅ para media | Archivo en base64 |
+| `mimetype` | `string` | ✅ para media | MIME type |
+| `caption` | `string` | ❌ | Texto acompañante |
+| `fileName` | `string` | ❌ | Nombre del archivo |
+
+---
+
+## 📥 Mensajes del Servidor → Cliente
+
+| type | Cuándo | Campos |
+|---|---|---|
+| `connected` | Al conectar | `sessionId`, `content`, `timestamp` |
+| `text` | Respuesta del agente | `content`, `timestamp` |
+| `image` | Agente envía imagen | `url`, `caption`, `timestamp` |
+| `audio` | Agente envía audio | `url`, `timestamp` |
+| `video` | Agente envía video | `url`, `caption`, `timestamp` |
+| `document` | Agente envía documento | `url`, `fileName`, `timestamp` |
+| `typing_start` | Agente está escribiendo | `timestamp` |
+| `typing_stop` | Agente dejó de escribir | `timestamp` |
+| `error` | Error de procesamiento | `content`, `timestamp` |
+
+### Ejemplo real de respuesta del agente
+
+```json
+{
+  "type": "text",
+  "content": "¡Hola! 👋 Soy el asistente virtual de PROFUSO — Soluciones Integrales.\n\nOfrecemos servicios en tres áreas:\n\n🔌 **Energía**: Soluciones energéticas eficientes\n📡 **Telecomunicaciones**: Infraestructura y conectividad\n💧 **Agua**: Gestión integral del recurso hídrico\n\n¿En qué puedo ayudarte?",
+  "timestamp": "2026-03-04T08:45:00.000Z"
+}
+```
+
+El `content` usa markdown ligero: `**bold**`, `\n` newlines, y emojis nativos. El widget debe renderizar esto correctamente.
+
+---
+
+## 🧩 TypeScript Interfaces
+
+```typescript
+// Cliente → Servidor
+interface WsClientMessage {
+  type: "text" | "image" | "audio" | "video" | "document";
+  content?: string;
+  data?: string;
+  mimetype?: string;
+  fileName?: string;
+  caption?: string;
+}
+
+// Servidor → Cliente
+interface WsServerMessage {
+  type: "connected" | "text" | "image" | "audio" | "video" | "document"
+      | "typing_start" | "typing_stop" | "error";
+  content?: string;
+  sessionId?: string;
+  url?: string;
+  caption?: string;
+  fileName?: string;
+  timestamp: string;
+}
+```
+
+---
+
+## 🔄 Gestión de conexión
+
+```typescript
+// Reconexión con backoff exponencial
+// - Guardar sessionId en sessionStorage("profuso_chat_session")
+// - Al reconectar, pasar sessionId como query param para mantener la sesión
+// - Si el servidor cierra con código 4001 (auth inválido), NO reconectar
+// - Máximo 5 intentos de reconexión
+// - Delay: 2s, 4s, 8s, 16s, 32s (exponencial)
+```
+
+---
+
+## 🎨 Diseño del Widget
+
+### Comportamiento
+
+1. **Burbuja flotante**: Esquina inferior derecha, ícono de chat + badge de mensajes no leídos
+2. **Click en burbuja**: Expande panel de chat con animación suave
+3. **Panel**: ~380px ancho × 520px alto en desktop. **Fullscreen en mobile** (< 640px)
+4. **Header**: Logo PROFUSO + "Asistente Virtual" + botón cerrar (X)
+5. **Mensajes**: Burbujas — usuario a la derecha (azul claro), agente a la izquierda (blanco)
+6. **Input**: Campo de texto + botón adjuntar + botón grabar audio + botón enviar
+7. **Typing**: 3 puntos animados cuando `typing_start` activo
+8. **Scroll**: Auto-scroll al recibir mensaje nuevo
+
+### Paleta de colores (PROFUSO brand)
+
+```css
+--profuso-primary: #1B3A5C;     /* Azul oscuro — header, burbuja flotante */
+--profuso-secondary: #2E86AB;   /* Azul medio — acentos, links */
+--profuso-accent: #F18F01;      /* Naranja — botón enviar, badge notificación */
+--profuso-light: #F5F7FA;       /* Gris claro — fondo del chat */
+--profuso-white: #FFFFFF;       /* Blanco — burbujas del agente */
+--profuso-user-bg: #DCF0FF;     /* Azul claro — burbujas del usuario */
+--profuso-text: #1A1A2E;        /* Texto principal */
+--profuso-text-muted: #6B7280;  /* Texto secundario, timestamps */
+```
+
+### Markdown en mensajes
+
+El agente responde con formato ligero. Renderizar:
+- `**texto**` → **negrita**
+- `\n` → `<br />` o párrafos
+- Emojis nativos (🔌📡💧👋) — no requieren procesamiento
+- URLs → links clickeables con `target="_blank"`
+
+### Media soportada
+
+| Tipo | MIME types aceptados | Max size frontend |
+|---|---|---|
+| Imagen | `image/png`, `image/jpeg`, `image/webp`, `image/gif` | 5 MB |
+| Audio | `audio/webm`, `audio/ogg`, `audio/mp3` | 10 MB |
+| Video | `video/mp4`, `video/webm` | 25 MB |
+| Documento | `application/pdf` | 10 MB |
+
+---
+
+## 📋 Helpers útiles
+
+### Convertir archivo a base64
+
+```typescript
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = reader.result as string;
+      resolve(result.split(",")[1]); // Quitar prefijo "data:...;base64,"
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+```
+
+### Grabar audio del micrófono
+
+```typescript
+let mediaRecorder: MediaRecorder;
+let chunks: Blob[] = [];
+
+async function startRecording() {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  mediaRecorder = new MediaRecorder(stream, { mimeType: "audio/webm" });
+  chunks = [];
+  mediaRecorder.ondataavailable = (e) => chunks.push(e.data);
+  mediaRecorder.start();
+}
+
+async function stopRecording(): Promise<{ data: string; mimetype: string }> {
+  return new Promise((resolve) => {
+    mediaRecorder.onstop = async () => {
+      const blob = new Blob(chunks, { type: "audio/webm" });
+      const reader = new FileReader();
+      reader.onload = () => resolve({
+        data: (reader.result as string).split(",")[1],
+        mimetype: "audio/webm",
+      });
+      reader.readAsDataURL(blob);
+    };
+    mediaRecorder.stop();
+    mediaRecorder.stream.getTracks().forEach((t) => t.stop());
+  });
+}
+```
+
+---
+
+## ⚡ Flujo de ejemplo
+
+```
+1. Usuario entra a profuso.co → burbuja flotante aparece (esquina inferior derecha)
+2. Click → panel se abre con animación → WebSocket se conecta
+3. Servidor envía "connected" → widget muestra mensaje de bienvenida
+4. Usuario escribe "Hola" → envía { type: "text", content: "Hola" }
+5. Servidor envía typing_start → widget muestra indicador "..."
+6. Servidor envía respuesta texto → widget renderiza con markdown
+7. Usuario adjunta imagen → preview → confirma → envía base64
+8. Servidor procesa con IA → responde describiendo la imagen
+9. Usuario graba audio → envía → servidor transcribe y responde
+10. Usuario cierra panel → WS se desconecta
+11. Usuario reabre → reconecta con sessionId → agente recuerda conversación
+```
+
+---
+
+## 🚨 Notas
+
+1. **El backend NO envía historial al reconectar**. El frontend debe mantener mensajes en estado React. Si recarga la página, el historial visual se pierde pero el agente IA recuerda la conversación por sessionId.
+
+2. **El `content` del agente puede ser largo** (3-4 párrafos). Asegurar que el área de mensajes haga scroll correctamente.
+
+3. **No hay rate limiting** en el WebSocket actualmente. Considerar deshabilitar el botón de enviar mientras se espera respuesta (entre envío y recepción del `text` de vuelta).

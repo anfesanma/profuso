@@ -63,9 +63,8 @@ function createLightboxIndicators(
   
   for (let i = 0; i < imageCount; i++) {
     const indicator = document.createElement("button");
-    indicator.className = `w-2 h-2 rounded-full transition-all ${
-      i === 0 ? "bg-white w-8" : "bg-white/50 hover:bg-white/75"
-    }`;
+    indicator.className = `vx-dot${i === 0 ? " is-active" : ""}`;
+    indicator.type = "button";
     indicator.setAttribute("data-lightbox-indicator", String(i));
     indicator.setAttribute("aria-label", `Ir a imagen ${i + 1}`);
     container.appendChild(indicator);
@@ -80,11 +79,9 @@ function updateLightboxIndicators(activeIndex: number): void {
   
   lightboxIndicators.forEach((indicator, i) => {
     if (i === activeIndex) {
-      indicator.classList.remove("bg-white/50");
-      indicator.classList.add("bg-white", "w-8");
+      indicator.classList.add("is-active");
     } else {
-      indicator.classList.remove("bg-white", "w-8");
-      indicator.classList.add("bg-white/50");
+      indicator.classList.remove("is-active");
     }
   });
 }
@@ -271,15 +268,13 @@ function goToSlide(
   // Ocultar slide actual
   images[state.currentIndex]?.classList.remove("opacity-100");
   images[state.currentIndex]?.classList.add("opacity-0");
-  indicators[state.currentIndex]?.classList.remove("bg-white", "w-8");
-  indicators[state.currentIndex]?.classList.add("bg-white/50");
+  indicators[state.currentIndex]?.classList.remove("is-active");
 
   // Mostrar nuevo slide
   state.currentIndex = index;
   images[state.currentIndex]?.classList.remove("opacity-0");
   images[state.currentIndex]?.classList.add("opacity-100");
-  indicators[state.currentIndex]?.classList.remove("bg-white/50");
-  indicators[state.currentIndex]?.classList.add("bg-white", "w-8");
+  indicators[state.currentIndex]?.classList.add("is-active");
 }
 
 /**

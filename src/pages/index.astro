@@ -8,51 +8,17 @@ import Contact from "@components/sections/Contact";
 import PQRs from "@components/sections/PQRs";
 ---
 <Layout title="PROFUSO - Soluciones Integrales">
-  <!-- Loader general -->
-  <div id="page-loader" class="fixed inset-0 z-50 bg-gray-900 flex items-center justify-center">
-    <img 
-      src="/profuso-circle.webp" 
-      alt="Cargando..." 
-      class="w-24 h-24 animate-spin"
-    />
-  </div>
-  
   <div id="page-content">
     <Hero />
+    <Projects client:idle />
+    <Services client:idle />
     <About />
-    <Services client:idle/>
-    <Projects client:idle/>
-    <Contact client:idle/>
-    <PQRs client:idle/>
+    <Contact client:idle />
+    <PQRs client:idle />
   </div>
-  
-  <!-- Scripts de animaciones y carga de página -->
+
   <script>
     import '@scripts/scroll-animations';
     import '@scripts/page-loader';
   </script>
-
-  <style>
-    #page-loader {
-      transition: opacity 0.3s ease-out;
-    }
-    
-    /* Bloquear scroll mientras el loader está activo */
-    body:has(#page-loader:not([style*="display: none"])) {
-      overflow: hidden;
-    }
-    
-    @keyframes spin {
-      from {
-        transform: rotate(0deg);
-      }
-      to {
-        transform: rotate(360deg);
-      }
-    }
-    
-    .animate-spin {
-      animation: spin 1s linear infinite;
-    }
-  </style>
 </Layout>

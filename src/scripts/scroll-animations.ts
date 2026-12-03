@@ -1,85 +1,76 @@
+/**
+ * Revelado único: cada elemento [data-animate] aparece una vez al entrar en pantalla.
+ * Sin JavaScript (o con movimiento reducido) todo es visible desde el principio.
+ */
 declare global {
   interface Window {
     scrollObserver?: IntersectionObserver;
+    scrollMutations?: MutationObserver;
   }
+}
+
+/** Espera a que las islas de React hidraten para no alterar el HTML del servidor. */
+function whenHydrated(cb: () => void) {
+  const started = performance.now();
+  const check = () => {
+    const pending = document.querySelector("astro-island[ssr]");
+    if (!pending || performance.now() - started > 3000) cb();
+    else window.setTimeout(check, 80);
+  };
+  check();
 }
 
 export function initScrollAnimations() {
-  // Desconectamos cualquier observer previo para evitar duplicados
-  if (window.scrollObserver) {
-    window.scrollObserver.disconnect();
+  window.scrollObserver?.disconnect();
+  window.scrollMutations?.disconnect();
+  whenHydrated(start);
+}
+
+function start() {
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const reveal = (el: Element) => el.classList.add("is-in");
+
+  // Con movimiento reducido el CSS ya muestra todo: no se toca el DOM.
+  if (reduced) return;
+  if (!("IntersectionObserver" in window)) {
+    document.querySelectorAll("[data-animate]").forEach(reveal);
+    return;
   }
 
-  // Creamos un nuevo IntersectionObserver
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        const el = entry.target as HTMLElement;
-
-        if (entry.isIntersecting) {
-          // Usar requestAnimationFrame para evitar conflictos con React
-          requestAnimationFrame(() => {
-            el.classList.remove("animate-out");
-            el.classList.add("animate-in");
-          });
-        } else {
-          requestAnimationFrame(() => {
-            el.classList.remove("animate-in");
-            el.classList.add("animate-out");
-          });
-        }
+        if (!entry.isIntersecting) return;
+        reveal(entry.target);
+        observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.2 }
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
   );
-
-  // Guardamos el observer globalmente
   window.scrollObserver = observer;
 
-  // Esperar a que React termine de hidratar antes de manipular el DOM
-  requestAnimationFrame(() => {
-    // Aplicamos el observer a todos los elementos animables
-    const elements = document.querySelectorAll<HTMLElement>("[data-animate]");
-    
-    elements.forEach((el) => {
-      // Inicializar con animate-out si no tiene ninguna clase de animación
-      if (!el.classList.contains("animate-in") && !el.classList.contains("animate-out")) {
-        el.classList.add("animate-out");
-      }
-      
-      observer.observe(el);
-    });
+  const seen = new WeakSet<Element>();
+  const watch = (el: Element) => {
+    if (el.classList.contains("is-in") || seen.has(el)) return;
+    seen.add(el);
+    observer.observe(el);
+  };
 
-    // Animar los elementos que ya están visibles al cargar
-    elements.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.85) {
-        el.classList.add("animate-in");
-        el.classList.remove("animate-out");
-      }
-    });
-  });
+  document.querySelectorAll("[data-animate]").forEach(watch);
 
-  // Observar nuevos elementos que aparezcan dinámicamente (con debounce)
-  let mutationTimeout: number;
-  const mutationObserver = new MutationObserver(() => {
-    clearTimeout(mutationTimeout);
-    mutationTimeout = window.setTimeout(() => {
-      document
-        .querySelectorAll<HTMLElement>("[data-animate]:not(.animate-in):not(.animate-out)")
-        .forEach((el) => {
-          requestAnimationFrame(() => {
-            el.classList.add("animate-out");
-            observer.observe(el);
-          });
-        });
-    }, 100); // Debounce de 100ms
+  // Contenido que React monta después (servicios, proyectos, formularios)
+  let timer: number;
+  const mutations = new MutationObserver(() => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      document.querySelectorAll("[data-animate]").forEach(watch);
+    }, 60);
   });
-  mutationObserver.observe(document.body, { childList: true, subtree: true });
+  mutations.observe(document.body, { childList: true, subtree: true });
+  window.scrollMutations = mutations;
 }
 
-// Ejecutar al cargar por primera vez
 document.addEventListener("DOMContentLoaded", initScrollAnimations);
-
-// Re-ejecutar cuando Astro cambia de página (SPA)
 document.addEventListener("astro:page-load", initScrollAnimations);

@@ -1,149 +1,59 @@
 ---
+const links = [
+  { href: "/#projects", label: "Proyectos" },
+  { href: "/#services", label: "Servicios" },
+  { href: "/#about", label: "Nosotros" },
+  { href: "/#contact", label: "Contacto" },
+  { href: "/#pqrs", label: "PQRs" },
+];
 ---
-<header id="main-header" class="fixed top-0 z-30 w-full border-b-2 bg-gray-900/95 backdrop-blur-xl border-gray-800 transition-colors duration-300">
-  <nav class="flex justify-between items-center h-16 md:h-20 lg:h-24 px-4 md:px-8 lg:px-12 xl:px-16 max-w-screen-2xl mx-auto">
 
-    <!-- Logo -->
-    <a href="/#hero" class="flex items-center z-10">
-      <img 
-        src="/profuso-text.webp"
-        alt="PROFUSO logo"
-        class="h-6 md:h-7 lg:h-8 xl:h-9 w-auto transition-transform duration-200 hover:scale-105 drop-shadow-lg"
-        style="filter: brightness(1.2) contrast(1.1);"
-      />
+<header id="main-header" class="vx-header">
+  <nav class="container vx-header__bar" aria-label="Principal">
+    <a href="/#hero" class="vx-brand" aria-label="PROFUSO, inicio">
+      <img src="/profuso-text.webp" alt="PROFUSO" width="236" height="34" />
     </a>
 
-    <!-- Mobile Toggle -->
-    <button 
-      id="menu-toggle"
-      class="md:hidden flex flex-col gap-1.5 focus:outline-none p-2 z-10"
-      aria-label="Abrir menú"
-    >
-      <span class="w-7 h-0.5 bg-white rounded transition-all shadow-sm"></span>
-      <span class="w-7 h-0.5 bg-white rounded transition-all shadow-sm"></span>
-      <span class="w-7 h-0.5 bg-white rounded transition-all shadow-sm"></span>
-    </button>
-
-    <!-- Desktop Menu -->
-    <ul class="hidden md:flex gap-4 lg:gap-6 xl:gap-8 text-sm lg:text-base font-bold z-10">
-      <li><a href="/#hero" class="navlink">Inicio</a></li>
-      <li><a href="/#about" class="navlink">Nosotros</a></li>
-      <li><a href="/#services" class="navlink">Servicios</a></li>
-      <li><a href="/#projects" class="navlink">Proyectos</a></li>
-      <li><a href="/#contact" class="navlink">Contacto</a></li>
-      <li><a href="/#pqrs" class="navlink">PQRs</a></li>
+    <ul class="vx-nav">
+      {links.map((l) => <li><a href={l.href} class="navlink">{l.label}</a></li>)}
     </ul>
+
+    <div class="vx-header__right">
+      <a href="/#contact" class="btn btn--sm vx-header__cta">Solicitar cotización</a>
+      <button id="menu-toggle" class="vx-burger" aria-label="Abrir menú" aria-controls="mobile-menu" type="button">
+        <span></span><span></span>
+      </button>
+    </div>
   </nav>
 </header>
 
-<!-- Overlay oscuro para menú móvil -->
-<div
-  id="menu-overlay"
-  class="md:hidden fixed inset-0 top-16 bg-linear-to-b from-gray-900/98 to-gray-950/98 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 z-20"
-></div>
-
-<!-- Mobile Menu -->
-<aside
-  id="mobile-menu"
-  class="md:hidden fixed top-16 left-0 w-full bg-gray-900 overflow-y-auto transition-transform duration-300 ease-in-out z-20"
-  style="height: calc(100vh - 4rem); transform: translateY(-100%);">
-  <div class="flex items-center justify-center min-h-full py-8">
-  <ul class="flex flex-col gap-0 text-center w-full max-w-xs">
-    <li class="py-4 border-b border-gray-700/30">
-      <a href="/#hero" class="navlink mobile-link text-2xl font-bold text-white hover:text-blue-400 transition-colors">Inicio</a>
-    </li>
-    <li class="py-4 border-b border-gray-700/30">
-      <a href="/#about" class="navlink mobile-link text-2xl font-bold text-white hover:text-blue-400 transition-colors">Nosotros</a>
-    </li>
-    <li class="py-4 border-b border-gray-700/30">
-      <a href="/#services" class="navlink mobile-link text-2xl font-bold text-white hover:text-blue-400 transition-colors">Servicios</a>
-    </li>
-    <li class="py-4 border-b border-gray-700/30">
-      <a href="/#projects" class="navlink mobile-link text-2xl font-bold text-white hover:text-blue-400 transition-colors">Proyectos</a>
-    </li>
-    <li class="py-4 border-b border-gray-700/30">
-      <a href="/#contact" class="navlink mobile-link text-2xl font-bold text-white hover:text-blue-400 transition-colors">Contacto</a>
-    </li>
-    <li class="py-4">
-      <a href="/#pqrs" class="navlink mobile-link text-2xl font-bold text-white hover:text-blue-400 transition-colors">PQRs</a>
-    </li>
+<!-- Menú móvil -->
+<div id="menu-overlay" class="vx-overlay opacity-0 pointer-events-none"></div>
+<aside id="mobile-menu" class="vx-mobile" style="transform: translateY(-100%);" aria-label="Menú móvil">
+  <ul>
+    {links.map((l) => <li><a href={l.href} class="navlink mobile-link">{l.label}</a></li>)}
   </ul>
-  </div>
 </aside>
 
-<style>
-  .navlink {
-    position: relative;
-    color: #f9fafb;
-    padding-bottom: 4px;
-    font-weight: 700;
-    letter-spacing: 0.025em;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    transition: color 0.2s ease;
-  }
-  
-  .navlink:hover {
-    color: #ffffff;
-  }
-
-  .navlink::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -3px;
-    height: 3px;
-    width: 0;
-    background: linear-gradient(to right, #3b82f6, #06b6d4);
-    border-radius: 3px;
-    transition: width 0.35s ease;
-  }
-
-  .navlink:hover:not(.active)::after {
-    width: 100%;
-    opacity: 0.7;
-  }
-
-  .navlink.active::after {
-    width: 100%;
-    opacity: 1;
-  }
-  
-  /* Mobile menu active state */
-  .mobile-link {
-    position: relative;
-    padding-bottom: 6px;
-  }
-  
-  .mobile-link::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
-    width: 60%;
-    height: 0;
-    background: linear-gradient(to right, #3b82f6, #06b6d4);
-    border-radius: 3px;
-    transition: height 0.35s ease;
-  }
-  
-  .mobile-link:hover:not(.active)::after {
-    height: 3px;
-    opacity: 0.7;
-  }
-  
-  .mobile-link.active {
-    color: #3b82f6;
-  }
-  
-  .mobile-link.active::after {
-    height: 3px;
-    opacity: 1;
-  }
-</style>
-
 <script>
-  import '@scripts/header-navigation';
+  import "@scripts/header-navigation";
+
+  // La barra se retrae al bajar y vuelve al subir.
+  function initRetract() {
+    const header = document.getElementById("main-header");
+    if (!header) return;
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const menuOpen = document.body.style.overflow === "hidden";
+      const hide = y > 160 && y > lastY + 4 && !menuOpen;
+      const show = y < lastY - 4 || y <= 160;
+      if (hide) header.dataset.hidden = "true";
+      else if (show) header.dataset.hidden = "false";
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    header.addEventListener("focusin", () => (header.dataset.hidden = "false"));
+  }
+  document.addEventListener("astro:page-load", initRetract, { once: false });
 </script>

@@ -1,14 +1,13 @@
-# Dependencies
+# Dependencies (se instalan en el build)
 node_modules
-pnpm-lock.yaml
 
-# Build output
+# Build output (se genera en el build)
 dist
 .astro
 
+# Env files
 .env
-.env.local
-.env.development
+.env.*
 !.env.production
 
 # Git
@@ -36,9 +35,23 @@ pnpm-debug.log*
 coverage
 .nyc_output
 
-# Misc
+# Docs
 *.md
-!README.md
+
+# Config files innecesarios en prod
 .editorconfig
 .prettierrc
 .eslintrc*
+tsconfig.json
+ecosystem.config.cjs
+
+# Backup
+backup_*/
+
+# Scripts
+deploy.sh
+
+# Docker (no copiar a sí mismo)
+Dockerfile*
+docker-compose*.yml
+.dockerignore

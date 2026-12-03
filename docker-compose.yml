@@ -1,28 +1,40 @@
 services:
   mongodb:
-    image: mongo:7
+    image: mongo:8
     container_name: profuso-mongodb
     restart: unless-stopped
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
     volumes:
       - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
     networks:
       - profuso-network
     healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 30s
 
   app:
     build: .
     container_name: profuso-app
     restart: unless-stopped
     ports:
-      - "4321:4321"
+      - "127.0.0.1:4321:4321"
     env_file:
       - .env.production
+    # 127.0.0.1 y no localhost: en Alpine localhost resuelve a ::1 y Node escucha solo en IPv4.
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:4321/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     depends_on:
       mongodb:
         condition: service_healthy
@@ -31,6 +43,7 @@ services:
 
 volumes:
   mongodb_data:
+  mongodb_config:
 
 networks:
   profuso-network:

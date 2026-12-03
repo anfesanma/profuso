@@ -70,8 +70,8 @@ function areReactComponentsLoaded(): boolean {
   // Verificar que los componentes tengan contenido renderizado
   // Usar try-catch para evitar errores durante la hidratación
   try {
-    const servicesHasCards = servicesSection.querySelector('.flip-container') !== null;
-    const projectsHasCards = projectsSection.querySelector('[data-animate="zoom-in"]') !== null;
+    const servicesHasCards = servicesSection.querySelector('.vx-service') !== null;
+    const projectsHasCards = projectsSection.querySelector('.vx-proj') !== null;
     const contactHasForm = contactSection.querySelector('form') !== null;
     const pqrsHasForm = pqrsSection.querySelector('form') !== null;
 

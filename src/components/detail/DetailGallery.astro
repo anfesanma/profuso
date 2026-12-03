@@ -1,0 +1,64 @@
+---
+interface Props {
+  images: string[];
+  title: string;
+  slider: string;
+  gallery: string;
+}
+const { images = [], title, slider, gallery } = Astro.props;
+---
+
+{
+  images.length > 0 && (
+    <div class="vx-gallery ticks">
+      <div class="vx-gallery__stage group" data-slider={slider}>
+        {images.map((img, i) => (
+          <img
+            src={img}
+            alt={`${title}, imagen ${i + 1}`}
+            class={`vx-gallery__img ${i === 0 ? "opacity-100" : "opacity-0"}`}
+            loading={i === 0 ? "eager" : "lazy"}
+            data-image-index={i}
+          />
+        ))}
+
+        <button type="button" data-lightbox={gallery} class="vx-gallery__zoom">
+          Ampliar
+        </button>
+
+        {images.length > 1 && (
+          <>
+            <button type="button" data-prev class="vx-gallery__nav vx-gallery__nav--prev" aria-label="Imagen anterior">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <button type="button" data-next class="vx-gallery__nav vx-gallery__nav--next" aria-label="Imagen siguiente">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+            <div class="vx-dots">
+              {images.map((_, i) => (
+                <button type="button" data-indicator={i} class={`vx-dot${i === 0 ? " is-active" : ""}`} aria-label={`Ir a imagen ${i + 1}`} />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
+<!-- Visor ampliado -->
+<div id="lightbox-modal" class="vx-lightbox fixed inset-0 z-50 hidden flex-col items-center justify-center p-4" data-lightbox-modal role="dialog" aria-label="Galería ampliada">
+  <button type="button" class="vx-lightbox__btn vx-lightbox__close" data-lightbox-close aria-label="Cerrar">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+  </button>
+  <div class="vx-lightbox__row">
+    <button type="button" class="vx-lightbox__btn" data-lightbox-prev aria-label="Anterior">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <img id="lightbox-image" src="" alt="" class="vx-lightbox__img" />
+    <button type="button" class="vx-lightbox__btn" data-lightbox-next aria-label="Siguiente">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
+  </div>
+  <div class="vx-dots vx-dots--static" data-lightbox-indicators></div>
+</div>

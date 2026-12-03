@@ -58,9 +58,6 @@ function openMenu(elements: HeaderElements): void {
   overlay?.classList.remove("opacity-0", "pointer-events-none");
   overlay?.classList.add("opacity-100");
 
-  header?.classList.remove("bg-gray-900/95");
-  header?.classList.add("bg-gray-900");
-
   // Prevenir scroll del body cuando el menú está abierto
   document.body.style.overflow = "hidden";
 }
@@ -77,9 +74,6 @@ function closeMenu(elements: HeaderElements): void {
 
   overlay?.classList.remove("opacity-100");
   overlay?.classList.add("opacity-0", "pointer-events-none");
-
-  header?.classList.remove("bg-gray-900");
-  header?.classList.add("bg-gray-900/95");
 
   // Restaurar scroll del body
   document.body.style.overflow = "";
