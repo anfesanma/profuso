@@ -1,4 +1,5 @@
 ---
+import { SHOW_PROJECTS } from "@lib/features";
 const currentYear = new Date().getFullYear();
 ---
 
@@ -7,17 +8,23 @@ const currentYear = new Date().getFullYear();
     <div class="vx-footer__grid">
       <div>
         <img class="vx-footer__mark" src="/profuso-text.webp" alt="PROFUSO" width="236" height="34" />
-        <p>PROFUSO S.A.S. BIC. Gestión de agua, energía y telecomunicaciones en Huila, Caquetá y Putumayo. Oficinas en Neiva y Garzón, Huila.</p>
+        <p>PROFUSO S.A.S. BIC. Gestión de agua, energía y telecomunicaciones en Huila, Caquetá y Putumayo.</p>
+        <address class="vx-footer__addr">
+          Neiva: Calle 7 # 6-27, oficina 507<br />
+          Garzón: Calle 1 # 2A-22<br />
+          <a href="https://wa.me/573208554400">320 855 4400</a>, <a href="mailto:gerencia@profuso.co">gerencia@profuso.co</a>
+        </address>
       </div>
 
       <nav aria-label="Secciones">
         <ul>
           <li><a href="/#services">Servicios</a></li>
-          <li><a href="/#projects">Proyectos</a></li>
+          {SHOW_PROJECTS && <li><a href="/#projects">Proyectos</a></li>}
           <li><a href="/#about">Nosotros</a></li>
           <li><a href="/#contact">Contacto</a></li>
           <li><a href="/#pqrs">PQRs</a></li>
           <li><a href="/terminos">Términos y condiciones</a></li>
+          <li><a href="/politica-de-datos">Política de datos personales</a></li>
         </ul>
       </nav>
 
@@ -27,8 +34,8 @@ const currentYear = new Date().getFullYear();
     </div>
 
     <div class="vx-footer__legal">
-      <span>© {currentYear} PROFUSO</span>
-      <span>Todos los derechos reservados · <a href="/terminos">Términos y condiciones</a></span>
+      <span>© {currentYear} PROFUSO S.A.S. BIC, NIT 901.317.220-4</span>
+      <span>Todos los derechos reservados</span>
     </div>
   </div>
 </footer>

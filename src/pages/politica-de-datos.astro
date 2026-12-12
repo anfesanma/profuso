@@ -1,0 +1,186 @@
+---
+import Layout from "@layouts/Main.astro";
+import CompanyData from "@components/legal/CompanyData.astro";
+import { breadcrumbSchema } from "@lib/seo";
+
+const updated = "diciembre de 2026";
+
+const data = [
+  {
+    who: "Clientes y posibles clientes",
+    what: "Datos de identificación, contacto, del sitio del servicio y para facturar. Los usamos para atender solicitudes y visitas técnicas, preparar propuestas, ejecutar contratos, facturar y cobrar, atender garantías y PQRS, medir la satisfacción y, si usted lo autoriza, enviarle información de nuestros servicios.",
+  },
+  {
+    who: "Visitantes de este sitio",
+    what: "Los datos que escribe en el formulario (nombre, correo, teléfono, servicio de interés y mensaje) y los datos de navegación de las cookies. Los usamos para responder su solicitud de cotización o su PQRS y para mejorar el sitio.",
+  },
+  {
+    who: "Proveedores y contratistas",
+    what: "Datos de identificación, contacto, pago, competencia y seguridad social. Los usamos para seleccionarlos, contratarlos, pagarles y verificar los requisitos legales y de seguridad y salud en el trabajo.",
+  },
+  {
+    who: "Trabajadores, aspirantes y extrabajadores",
+    what: "Datos de la hoja de vida, del contrato, de nómina, de seguridad social y de seguridad y salud en el trabajo. Los usamos para la selección, el contrato de trabajo, el pago y las obligaciones laborales.",
+  },
+  {
+    who: "Personas en fotografías y videos de los trabajos",
+    what: "Imagen y voz, para registrar los trabajos y, solo con autorización expresa de la persona, mostrarlos en este sitio y en nuestras redes.",
+  },
+  {
+    who: "Propietarios de los predios donde trabajamos",
+    what: "Datos de identificación, contacto y del predio, para coordinar el acceso, los permisos y el trabajo.",
+  },
+];
+---
+
+<Layout
+  title="Política de tratamiento de datos personales | PROFUSO"
+  description="Cómo PROFUSO S.A.S. BIC recoge, usa y protege sus datos personales según la Ley 1581 de 2012, y cómo ejercer sus derechos de consulta y reclamo."
+  jsonLd={breadcrumbSchema([
+    { name: "Inicio", path: "/" },
+    { name: "Política de tratamiento de datos personales", path: "/politica-de-datos" },
+  ])}
+>
+  <article class="vx-legal">
+    <div class="container">
+      <a class="link vx-detail__back" href="/">Volver al inicio</a>
+      <h1>Política de tratamiento de datos personales</h1>
+      <p class="lead">Última actualización: {updated}</p>
+
+      <div class="vx-legal__body">
+        <p>
+          En PROFUSO S.A.S. BIC respetamos la privacidad de las personas con las que trabajamos. En esta política
+          explicamos qué datos personales recogemos, para qué los usamos, con quién los compartimos, cómo los protegemos y
+          cómo puede usted conocerlos, actualizarlos, corregirlos o pedir que los borremos.
+        </p>
+
+        <h2>1. Quién es el responsable de sus datos</h2>
+        <CompanyData />
+
+        <h2>2. Alcance</h2>
+        <p>
+          Esta política cumple la Ley 1581 de 2012, el Decreto 1074 de 2015 y las instrucciones de la Superintendencia de
+          Industria y Comercio (SIC). Aplica a todos los datos personales que PROFUSO trata en papel o en medios
+          digitales, incluido este sitio web, y la deben cumplir nuestros trabajadores, contratistas y los terceros que
+          traten datos por nuestra cuenta.
+        </p>
+
+        <h2>3. Principios que seguimos</h2>
+        <p>
+          Tratamos los datos solo como lo permite la ley y para los fines que le informamos; con su autorización, salvo
+          cuando la ley no la exige; procurando que estén completos y actualizados; con acceso solo para quienes los
+          necesitan; con medidas de seguridad, y con reserva de quienes los manejan, aun después de terminar su relación
+          con PROFUSO.
+        </p>
+
+        <h2>4. Qué datos tratamos y para qué</h2>
+        <div class="vx-legal__table-wrap">
+          <table class="vx-legal__table">
+            <thead>
+              <tr><th scope="col">De quién</th><th scope="col">Qué datos y para qué</th></tr>
+            </thead>
+            <tbody>
+              {data.map((r) => (
+                <tr><th scope="row">{r.who}</th><td>{r.what}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2>5. Datos sensibles y de menores de edad</h2>
+        <p>
+          Solo tratamos datos sensibles cuando es necesario y la ley lo permite, principalmente los de salud ocupacional
+          de nuestros trabajadores. Usted no está obligado a darnos datos sensibles. Los datos de niños, niñas y
+          adolescentes solo los tratamos para las afiliaciones de los beneficiarios de nuestros trabajadores, respetando
+          su interés superior y con autorización de su representante legal.
+        </p>
+
+        <h2>6. Autorización</h2>
+        <p>
+          Pedimos su autorización a más tardar al recoger sus datos. En este sitio la da al marcar la casilla de
+          aceptación del formulario. No la necesitamos cuando la ley no la exige, por ejemplo, cuando los datos los pide
+          una autoridad en ejercicio de sus funciones o cuando son datos públicos.
+        </p>
+
+        <h2>7. Sus derechos</h2>
+        <ul>
+          <li>Conocer, actualizar y corregir sus datos.</li>
+          <li>Pedir prueba de la autorización que nos dio.</li>
+          <li>Saber qué uso le hemos dado a sus datos.</li>
+          <li>
+            Revocar la autorización o pedir que borremos sus datos, cuando no tenga un deber legal o contractual de
+            permanecer en nuestras bases de datos.
+          </li>
+          <li>Consultar gratis sus datos.</li>
+          <li>
+            Presentar quejas ante la Superintendencia de Industria y Comercio, después de haber presentado su consulta o
+            reclamo ante PROFUSO.
+          </li>
+        </ul>
+
+        <h2>8. Cómo presentar una consulta o un reclamo</h2>
+        <p>
+          Escríbanos a <a class="link" href="mailto:gerencia@profuso.co">gerencia@profuso.co</a>, envíenos una carta a
+          nuestra sede de Neiva o use la <a class="link" href="/#pqrs">sección de PQRS</a> de este sitio. Incluya su
+          nombre, su número de identificación, lo que pide y cómo quiere recibir la respuesta.
+        </p>
+        <h3>Consultas</h3>
+        <p>
+          Le respondemos en un máximo de <strong>10 días hábiles</strong>. Si no es posible, le explicamos el motivo y le
+          respondemos en máximo 5 días hábiles más.
+        </p>
+        <h3>Reclamos</h3>
+        <p>
+          Para corregir, actualizar o borrar sus datos, o si cree que no cumplimos la ley, describa los hechos y adjunte
+          los documentos que quiera hacer valer. Si falta información, se la pedimos en los 5 días hábiles siguientes; si
+          pasan 2 meses sin recibirla, entendemos que desistió. Le respondemos en un máximo de
+          <strong>15 días hábiles</strong>; si no es posible, le informamos el motivo y le respondemos en máximo 8 días
+          hábiles más.
+        </p>
+
+        <h2>9. Con quién compartimos sus datos</h2>
+        <p>
+          No vendemos ni alquilamos datos personales. Solo los compartimos con quienes nos prestan servicios (contador,
+          software contable, correo, almacenamiento en la nube, mensajería empresarial y proveedor de este sitio), con los
+          contratistas que ejecutan parte de un proyecto, con Inversiones Fututel Colombia S.A.S. para los servicios
+          técnicos y administrativos que nos presta, y con las autoridades que los pidan. Todos deben cumplir esta
+          política. Algunos de estos servicios guardan la información en servidores fuera de Colombia, siempre con las
+          garantías que exige la ley.
+        </p>
+
+        <h2>10. Cookies</h2>
+        <p>
+          Este sitio usa <strong>cookies necesarias</strong> para funcionar y, solo si usted las acepta,
+          <strong>cookies de analítica</strong> para saber de forma general cómo se usa y mejorarlo. No usamos cookies de
+          publicidad. Puede borrarlas o bloquearlas desde su navegador.
+        </p>
+
+        <h2>11. Seguridad</h2>
+        <p>
+          Protegemos los datos con acceso restringido por cargo, almacenamiento seguro, contraseñas protegidas y
+          compromisos de confidencialidad. Si ocurre un incidente de seguridad, lo atendemos, informamos a los afectados
+          cuando haya riesgo para ellos y lo reportamos a la SIC.
+        </p>
+
+        <h2>12. Cuánto tiempo guardamos los datos</h2>
+        <p>
+          Mientras se necesiten para las finalidades de esta política y durante el tiempo que exija la ley (por ejemplo,
+          10 años para los soportes contables y 20 años para los registros de seguridad y salud en el trabajo). Después se
+          borran o se destruyen de forma segura.
+        </p>
+
+        <h2>13. Cambios a esta política</h2>
+        <p>
+          Publicaremos en este sitio cualquier cambio importante antes de aplicarlo y, si cambian las finalidades, le
+          pediremos una nueva autorización.
+        </p>
+
+        <h2>14. Vigencia</h2>
+        <p>
+          Esta política rige desde su publicación en este sitio. Nuestras bases de datos estarán vigentes mientras PROFUSO desarrolle
+          su objeto social y durante los plazos del numeral 12.
+        </p>
+      </div>
+    </div>
+  </article>
+</Layout>

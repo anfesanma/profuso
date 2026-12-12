@@ -1,10 +1,11 @@
 ---
+import { SHOW_PROJECTS } from "@lib/features";
 // URL antigua por índice (/projects/0): redirige con 301 a la URL legible para no perder enlaces ni posicionamiento.
 import { getAllProjects } from "@lib/repositories/projectRepository";
 import { slugify } from "@lib/seo";
 
 const projects = await getAllProjects();
 const project = projects[Number(Astro.params.id)];
-if (!project) return Astro.rewrite("/404");
+if (!SHOW_PROJECTS || !project) return Astro.rewrite("/404");
 return Astro.redirect(`/proyectos/${slugify(project.title)}`, 301);
 ---

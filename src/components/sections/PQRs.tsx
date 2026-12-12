@@ -234,7 +234,8 @@ export default function PQRs() {
             <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} required />
             <span>
               Acepto los <a className="link" href="/terminos" target="_blank">términos y condiciones</a> y autorizo
-              el tratamiento de mis datos personales (Ley 1581 de 2012).
+              el tratamiento de mis datos según la{" "}
+              <a className="link" href="/politica-de-datos" target="_blank">política de datos personales</a>.
             </span>
           </label>
 

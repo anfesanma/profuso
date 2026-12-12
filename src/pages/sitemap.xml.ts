@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { SHOW_PROJECTS } from "@lib/features";
 import { getAllServices } from "@lib/repositories/serviceRepository";
 import { getAllProjects } from "@lib/repositories/projectRepository";
 import { absoluteUrl, slugify } from "@lib/seo";
@@ -46,13 +47,14 @@ export const GET: APIRoute = async () => {
       priority: "0.9",
       images: (s.images ?? []).map((src) => ({ src, title: s.title })),
     })),
-    ...projects.map((p) => ({
+    ...(SHOW_PROJECTS ? projects : []).map((p) => ({
       path: `/proyectos/${slugify(p.title)}`,
       lastmod: p.updatedAt,
       priority: "0.7",
       images: (p.images ?? []).slice(0, 10).map((src) => ({ src, title: p.title })),
     })),
     { path: "/terminos", priority: "0.2" },
+    { path: "/politica-de-datos", priority: "0.2" },
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

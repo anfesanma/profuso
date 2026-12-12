@@ -1,0 +1,15 @@
+---
+// Ficha de la empresa que encabeza los textos legales.
+import { BUSINESS } from "@lib/seo";
+interface Props { long?: boolean }
+const { long = false } = Astro.props;
+---
+
+<dl class="vx-legal__facts">
+  <div><dt>Razón social</dt><dd>PROFUSO S.A.S. BIC{long && ", Sociedad de Beneficio e Interés Colectivo"}</dd></div>
+  <div><dt>NIT</dt><dd>{BUSINESS.nit}</dd></div>
+  <div><dt>Domicilio principal</dt><dd>{BUSINESS.addresses.neiva}, Neiva (Huila)</dd></div>
+  <div><dt>Sede Garzón</dt><dd>{BUSINESS.addresses.garzon}, Garzón (Huila)</dd></div>
+  <div><dt>Correo</dt><dd><a class="link" href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></dd></div>
+  <div><dt>Teléfono</dt><dd><a class="link" href="https://wa.me/573208554400">320 855 4400</a></dd></div>
+</dl>

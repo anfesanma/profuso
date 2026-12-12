@@ -63,7 +63,8 @@ function areReactComponentsLoaded(): boolean {
   const contactSection = document.querySelector('#contact');
   const pqrsSection = document.querySelector('#pqrs');
 
-  if (!servicesSection || !projectsSection || !contactSection || !pqrsSection) {
+  // La sección de proyectos puede estar oculta (SHOW_PROJECTS); si no existe no se espera.
+  if (!servicesSection || !contactSection || !pqrsSection) {
     return false;
   }
 
@@ -71,7 +72,7 @@ function areReactComponentsLoaded(): boolean {
   // Usar try-catch para evitar errores durante la hidratación
   try {
     const servicesHasCards = servicesSection.querySelector('.vx-service') !== null;
-    const projectsHasCards = projectsSection.querySelector('.vx-proj') !== null;
+    const projectsHasCards = !projectsSection || projectsSection.querySelector('.vx-proj') !== null;
     const contactHasForm = contactSection.querySelector('form') !== null;
     const pqrsHasForm = pqrsSection.querySelector('form') !== null;
 

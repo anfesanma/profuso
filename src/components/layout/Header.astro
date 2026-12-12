@@ -1,11 +1,13 @@
 ---
-const links = [
+import { SHOW_PROJECTS } from "@lib/features";
+const allLinks = [
   { href: "/#services", label: "Servicios" },
   { href: "/#projects", label: "Proyectos" },
   { href: "/#about", label: "Nosotros" },
   { href: "/#contact", label: "Contacto" },
   { href: "/#pqrs", label: "PQRs" },
 ];
+const links = allLinks.filter((l) => SHOW_PROJECTS || l.href !== "/#projects");
 ---
 
 <header id="main-header" class="vx-header">

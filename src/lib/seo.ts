@@ -6,6 +6,8 @@ export const DEFAULT_OG_IMAGE = "/og-profuso.jpg";
 
 export const BUSINESS = {
   phone: "+57 320 855 4400",
+  nit: "901.317.220-4",
+  addresses: { neiva: "Calle 7 # 6-27, oficina 507", garzon: "Calle 1 # 2A-22" },
   email: "gerencia@profuso.co",
   foundingDate: "2019",
   offices: ["Neiva", "Garzón"],
@@ -51,8 +53,10 @@ export function organizationSchema(sameAs: string[] = []) {
         foundingDate: BUSINESS.foundingDate,
         telephone: BUSINESS.phone,
         email: BUSINESS.email,
+        taxID: BUSINESS.nit,
         address: {
           "@type": "PostalAddress",
+          streetAddress: BUSINESS.addresses.neiva,
           addressLocality: "Neiva",
           addressRegion: "Huila",
           addressCountry: "CO",
@@ -60,7 +64,13 @@ export function organizationSchema(sameAs: string[] = []) {
         location: BUSINESS.offices.map((city) => ({
           "@type": "Place",
           name: `Oficina ${city}`,
-          address: { "@type": "PostalAddress", addressLocality: city, addressRegion: "Huila", addressCountry: "CO" },
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: city === "Neiva" ? BUSINESS.addresses.neiva : BUSINESS.addresses.garzon,
+            addressLocality: city,
+            addressRegion: "Huila",
+            addressCountry: "CO",
+          },
         })),
         areaServed: BUSINESS.areaServed.map((name) => ({ "@type": "AdministrativeArea", name })),
         knowsAbout: [

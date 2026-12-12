@@ -1,4 +1,5 @@
 ---
+import { SHOW_PROJECTS } from "@lib/features";
 import Layout from "@layouts/Main.astro";
 import DetailGallery from "@components/detail/DetailGallery.astro";
 import { getAllProjects } from "@lib/repositories/projectRepository";
@@ -8,7 +9,7 @@ import { slugify, metaDescription, breadcrumbSchema } from "@lib/seo";
 const { slug } = Astro.params;
 const projects = await getAllProjects();
 const project = projects.find((p) => slugify(p.title) === slug);
-if (!project) return Astro.rewrite("/404");
+if (!SHOW_PROJECTS || !project) return Astro.rewrite("/404");
 
 const area = PROJECT_CATEGORIES.find((c) => c.id === (project.category ?? "telecom"))?.label ?? "Proyecto";
 const path = `/proyectos/${slug}`;

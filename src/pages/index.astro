@@ -4,6 +4,7 @@ import Hero from "@components/sections/Hero.astro";
 import About from "@components/sections/About.astro";
 import Services from "@components/sections/Services";
 import Projects from "@components/sections/Projects";
+import { SHOW_PROJECTS } from "@lib/features";
 import Contact from "@components/sections/Contact";
 import PQRs from "@components/sections/PQRs";
 import Gallery from "@components/sections/Gallery";
@@ -21,7 +22,7 @@ try {
     <Hero />
     <Services client:idle />
     <Gallery client:visible />
-    <Projects client:idle />
+    {SHOW_PROJECTS && <Projects client:idle />}
     <About />
     <Contact client:idle />
     <PQRs client:idle />
