@@ -6,6 +6,12 @@ import { slugify, metaDescription, breadcrumbSchema, serviceSchema } from "@lib/
 
 const { slug } = Astro.params;
 const services = await getAllServices();
+// Nombres anteriores de servicios renombrados (dic. 2026): conservan sus enlaces.
+const RENAMED: Record<string, string> = {
+  energia: "electricidad-y-respaldo-energetico",
+  "energias-renovables": "energia-solar",
+};
+if (slug && RENAMED[slug]) return Astro.redirect(`/servicios/${RENAMED[slug]}`, 301);
 const service = services.find((s) => slugify(s.title) === slug);
 if (!service) return Astro.rewrite("/404");
 

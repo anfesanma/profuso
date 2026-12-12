@@ -11,11 +11,13 @@ import {
 // Obtener todos los servicios
 export async function getAllServices(): Promise<Service[]> {
   const db = await getDatabase();
-  return db
+  const services = await db
     .collection<Service>(COLLECTIONS.SERVICES)
     .find({})
     .sort({ createdAt: 1 })
     .toArray();
+  // Orden definido por PROFUSO (campo "order"); los que no lo tienen van al final, por fecha.
+  return services.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
 }
 
 // Obtener servicio por ID

@@ -5,10 +5,10 @@ import SectionHeader from "@components/ui/SectionHeader";
 type Category = "agua" | "solar" | "electrica" | "telecom";
 
 const CATEGORIES: { id: Category; label: string; count: number; alt: string }[] = [
-  { id: "agua", label: "Agua potable", count: 7, alt: "Perforación de pozo profundo de agua potable" },
   { id: "solar", label: "Energía solar", count: 5, alt: "Sistema solar fotovoltaico instalado" },
-  { id: "electrica", label: "Energía eléctrica", count: 5, alt: "Instalación eléctrica o planta eléctrica" },
+  { id: "agua", label: "Agua potable", count: 7, alt: "Perforación de pozo profundo de agua potable" },
   { id: "telecom", label: "Telecomunicaciones", count: 5, alt: "Trabajo en torre o equipos de telecomunicaciones" },
+  { id: "electrica", label: "Energía eléctrica", count: 5, alt: "Instalación eléctrica o planta eléctrica" },
 ];
 
 const photos = (c: (typeof CATEGORIES)[number]): TiltedGridImage[] =>

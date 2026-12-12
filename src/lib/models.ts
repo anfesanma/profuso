@@ -55,6 +55,8 @@ export interface Service {
   images: string[];
   fromColor: string;
   toColor: string;
+  /** Posición en la landing (menor primero). Sin valor va al final. */
+  order?: number;
   createdAt?: Date;
   updatedAt?: Date;
 }
