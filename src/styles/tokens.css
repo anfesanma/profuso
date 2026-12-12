@@ -24,10 +24,10 @@
   --color-muted: oklch(66% 0.016 230);
   --color-rule: oklch(27% 0.014 235);
   --color-rule-2: oklch(34% 0.016 235);
-  --color-accent: oklch(89% 0.19 126);
-  --color-accent-hi: oklch(93% 0.17 126);
-  --color-accent-ink: oklch(19% 0.04 126);
-  --color-focus: oklch(89% 0.19 126);
+  --color-accent: oklch(70% 0.14 237);
+  --color-accent-hi: oklch(76% 0.13 237);
+  --color-accent-ink: oklch(18% 0.04 245);
+  --color-focus: oklch(74% 0.14 237);
   --color-slot: oklch(21% 0.016 235);
   --font-display: "Geologica", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Geologica", ui-sans-serif, system-ui, sans-serif;
@@ -65,6 +65,7 @@
   --z-modal: 400;
   --z-toast: 500;
   --z-tooltip: 600;
+  --color-bic-plate: oklch(99% 0 0);
   --point-lo: oklch(42% 0.04 245);
   --point-mid: oklch(70% 0.04 232);
   --point-hi: oklch(96% 0.02 215);
@@ -74,3 +75,26 @@
 }
 @media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
 @media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+
+/* ---------- tema claro (data-theme="light" lo fija el selector de tema) ---------- */
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-error: oklch(52% 0.19 27);
+  --color-success: oklch(50% 0.13 150);
+  --color-paper: oklch(98.5% 0.004 240);
+  --color-paper-2: oklch(95.5% 0.008 240);
+  --color-paper-3: oklch(92% 0.012 240);
+  --color-ink: oklch(20% 0.03 250);
+  --color-ink-2: oklch(34% 0.03 250);
+  --color-muted: oklch(50% 0.025 245);
+  --color-rule: oklch(89% 0.01 240);
+  --color-rule-2: oklch(82% 0.014 240);
+  --color-accent: oklch(52% 0.15 245);
+  --color-accent-hi: oklch(46% 0.15 245);
+  --color-accent-ink: oklch(99% 0.005 240);
+  --color-focus: oklch(52% 0.15 245);
+  --color-slot: oklch(92% 0.012 240);
+  --point-lo: oklch(84% 0.02 240);
+  --point-mid: oklch(58% 0.05 240);
+  --point-hi: oklch(26% 0.05 250);
+}

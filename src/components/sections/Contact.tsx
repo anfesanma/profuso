@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Icon } from "@iconify/react";
 import { useFetchData } from "@lib/hooks/useFetchData";
+import { reserveWhatsAppWindow, sendToWhatsApp, postWithTimeout } from "@lib/whatsapp";
 import type { Service, ContactInfo as ContactInfoType, SocialLink as SocialLinkType } from "@lib/models";
 
 export default function Contact() {
@@ -11,9 +12,11 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     service: "",
     message: "",
   });
+  const [accepted, setAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [notification, setNotification] = useState<{
     show: boolean;
@@ -43,36 +46,40 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // La pestaña se abre aquí, dentro del clic, para que el navegador no la bloquee.
+    const waWindow = reserveWhatsAppWindow();
     setSubmitting(true);
 
-    try {
-      const formDataToSend = new FormData();
-      formDataToSend.append("name", formData.name);
-      formDataToSend.append("email", formData.email);
-      formDataToSend.append("service", formData.service);
-      formDataToSend.append("message", formData.message);
+    const text = [
+      "*Nueva solicitud de cotización - PROFUSO*",
+      "",
+      `*Nombre:* ${formData.name}`,
+      `*Correo:* ${formData.email}`,
+      formData.phone ? `*Teléfono:* ${formData.phone}` : null,
+      formData.service ? `*Servicio de interés:* ${formData.service}` : null,
+      "",
+      "*Proyecto:*",
+      formData.message,
+    ]
+      .filter((l) => l !== null)
+      .join("\n");
 
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        body: formDataToSend,
-      });
+    // Además del WhatsApp, queda registro por correo.
+    const body = new FormData();
+    body.append("name", formData.name);
+    body.append("email", formData.email);
+    body.append("service", formData.service);
+    body.append(
+      "message",
+      formData.phone ? `${formData.message}\n\nTeléfono: ${formData.phone}` : formData.message,
+    );
+    await postWithTimeout("/api/contact", body);
 
-      const result = await res.json();
-
-      if (result.success) {
-        showNotification(result.message, "success");
-        setFormData({ name: "", email: "", service: "", message: "" });
-      } else {
-        showNotification(result.message, "error");
-      }
-    } catch (error) {
-      showNotification(
-        "Error al enviar el mensaje. Por favor intenta nuevamente.",
-        "error"
-      );
-    } finally {
-      setSubmitting(false);
-    }
+    sendToWhatsApp(waWindow, text);
+    showNotification("Te llevamos a WhatsApp para enviar tu solicitud a PROFUSO.", "success");
+    setFormData({ name: "", email: "", phone: "", service: "", message: "" });
+    setAccepted(false);
+    setSubmitting(false);
   };
 
   return (
@@ -82,8 +89,8 @@ export default function Contact() {
         <div data-animate>
           <h2>Cuéntanos tu proyecto</h2>
           <p className="lead">
-            Soluciones integrales para proyectos industriales, urbanos y rurales. Escríbenos y te enviamos una
-            cotización.
+            Proyectos industriales, urbanos y rurales en Huila, Caquetá y Putumayo. Completa el formulario y tu
+            solicitud llega directo a nuestro WhatsApp.
           </p>
 
           {contactInfo.length > 0 && (
@@ -163,6 +170,21 @@ export default function Contact() {
           </div>
 
           <div className="field">
+            <label htmlFor="phone">Teléfono / WhatsApp (opcional)</label>
+            <input
+              className="input"
+              type="tel"
+              id="phone"
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
+              placeholder="320 123 4567"
+              maxLength={20}
+              autoComplete="tel"
+            />
+          </div>
+
+          <div className="field">
             <label htmlFor="service">Servicio de interés</label>
             <select
               className="input"
@@ -198,8 +220,16 @@ export default function Contact() {
             <span className="hint num">{formData.message.length}/1000</span>
           </div>
 
-          <button type="submit" disabled={submitting} className="btn">
-            {submitting ? "Enviando..." : "Solicitar cotización"}
+          <label className="vx-check">
+            <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} required />
+            <span>
+              Acepto los <a className="link" href="/terminos" target="_blank">términos y condiciones</a> y el
+              tratamiento de mis datos personales.
+            </span>
+          </label>
+
+          <button type="submit" disabled={submitting || !accepted} className="btn">
+            {submitting ? "Abriendo WhatsApp..." : "Enviar por WhatsApp"}
           </button>
         </form>
       </div>

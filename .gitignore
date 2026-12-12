@@ -23,3 +23,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 backup_atlas/
+# respaldos de variables de entorno
+.env.*
+!.env.example

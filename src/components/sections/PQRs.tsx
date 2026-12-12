@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { reserveWhatsAppWindow, sendToWhatsApp, postWithTimeout } from "@lib/whatsapp";
 
 const PQR_TYPES = [
   { value: "peticion", label: "Petición", help: "Solicitud de información, documentos o trámites." },
@@ -17,6 +18,7 @@ export default function PQRs() {
     subject: "",
     message: "",
   });
+  const [accepted, setAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [notification, setNotification] = useState<{
     show: boolean;
@@ -46,38 +48,47 @@ export default function PQRs() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // La pestaña se abre aquí, dentro del clic, para que el navegador no la bloquee.
+    const waWindow = reserveWhatsAppWindow();
     setSubmitting(true);
 
-    try {
-      const formDataToSend = new FormData();
-      formDataToSend.append("name", formData.name);
-      formDataToSend.append("email", formData.email);
-      formDataToSend.append("phone", formData.phone);
-      formDataToSend.append("type", formData.type);
-      formDataToSend.append("subject", formData.subject);
-      formDataToSend.append("message", formData.message);
+    // Primero se radica la PQR (correo + número de radicado) y luego se envía a WhatsApp.
+    const body = new FormData();
+    body.append("name", formData.name);
+    body.append("email", formData.email);
+    body.append("phone", formData.phone);
+    body.append("type", formData.type);
+    body.append("subject", formData.subject);
+    body.append("message", formData.message);
+    const result = await postWithTimeout("/api/pqrs", body);
+    const radicado: string | undefined = result?.success ? result.radicado : undefined;
 
-      const res = await fetch("/api/pqrs", {
-        method: "POST",
-        body: formDataToSend,
-      });
+    const typeLabel = PQR_TYPES.find((t) => t.value === formData.type)?.label ?? formData.type;
+    const text = [
+      `*Nueva PQR - ${typeLabel}*`,
+      radicado ? `*Radicado:* ${radicado}` : null,
+      "",
+      `*Nombre:* ${formData.name}`,
+      `*Correo:* ${formData.email}`,
+      formData.phone ? `*Teléfono:* ${formData.phone}` : null,
+      `*Asunto:* ${formData.subject}`,
+      "",
+      "*Descripción:*",
+      formData.message,
+    ]
+      .filter((l) => l !== null)
+      .join("\n");
 
-      const result = await res.json();
-
-      if (result.success) {
-        showNotification(result.message, "success");
-        setFormData({ name: "", email: "", phone: "", type: "", subject: "", message: "" });
-      } else {
-        showNotification(result.message, "error");
-      }
-    } catch (error) {
-      showNotification(
-        "Error al enviar la solicitud. Por favor intenta nuevamente.",
-        "error"
-      );
-    } finally {
-      setSubmitting(false);
-    }
+    sendToWhatsApp(waWindow, text);
+    showNotification(
+      radicado
+        ? `Tu solicitud quedó radicada con el número ${radicado}. Envía el mensaje en WhatsApp para completar.`
+        : "Te llevamos a WhatsApp para enviar tu solicitud a PROFUSO.",
+      "success",
+    );
+    setFormData({ name: "", email: "", phone: "", type: "", subject: "", message: "" });
+    setAccepted(false);
+    setSubmitting(false);
   };
 
   return (
@@ -99,8 +110,8 @@ export default function PQRs() {
           </ul>
 
           <p className="vx-note">
-            Respondemos en un plazo máximo de <strong>15 días hábiles</strong>. Recibirás una confirmación inmediata
-            por correo con tu número de radicado.
+            Al enviar, tu solicitud se radica y se abre WhatsApp con toda la información para enviarla al
+            <strong>320 855 4400</strong>. Respondemos en un plazo máximo de <strong>15 días hábiles</strong>.
           </p>
         </div>
 
@@ -219,14 +230,17 @@ export default function PQRs() {
             <span className="hint num">{formData.message.length}/2000</span>
           </div>
 
-          <button type="submit" disabled={submitting} className="btn">
-            {submitting ? "Enviando solicitud..." : "Enviar solicitud"}
-          </button>
+          <label className="vx-check">
+            <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} required />
+            <span>
+              Acepto los <a className="link" href="/terminos" target="_blank">términos y condiciones</a> y autorizo
+              el tratamiento de mis datos personales (Ley 1581 de 2012).
+            </span>
+          </label>
 
-          <p className="hint">
-            Al enviar esta solicitud aceptas que PROFUSO procese tus datos personales de acuerdo con su política de
-            privacidad.
-          </p>
+          <button type="submit" disabled={submitting || !accepted} className="btn">
+            {submitting ? "Radicando y abriendo WhatsApp..." : "Enviar por WhatsApp"}
+          </button>
         </form>
       </div>
     </section>

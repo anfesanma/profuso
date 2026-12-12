@@ -29,7 +29,7 @@ async function seedContactData() {
       {
         icon: "mdi:map-marker",
         title: "Cobertura",
-        content: "A nivel nacional",
+        content: "Huila, Caquetá y Putumayo",
         order: 2,
         createdAt: new Date(),
         updatedAt: new Date(),

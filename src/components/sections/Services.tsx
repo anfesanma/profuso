@@ -12,7 +12,7 @@ export default function Services() {
       <div className="container">
         <SectionHeader
           title="Nuestros servicios"
-          lead="Soluciones integrales en energía, telecomunicaciones y agua."
+          lead="Gestión de agua, energía y telecomunicaciones: pozos profundos, sistemas solares y redes."
         />
 
         {error && <p className="vx-notice vx-notice--err">{error}</p>}

@@ -14,10 +14,20 @@ export const serviceSchema = z.object({
   toColor: z.string(),
 });
 
+// Área de cada proyecto, para filtrar en la página. Los proyectos antiguos sin área cuentan como telecomunicaciones.
+export const PROJECT_CATEGORIES = [
+  { id: "agua", label: "Agua potable" },
+  { id: "solar", label: "Energía solar" },
+  { id: "electrica", label: "Energía eléctrica" },
+  { id: "telecom", label: "Telecomunicaciones" },
+] as const;
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number]["id"];
+
 export const projectSchema = z.object({
   title: z.string().min(3),
   description: z.string().min(5),
   images: z.array(imagePath).default([]),
+  category: z.enum(["agua", "solar", "electrica", "telecom"]).default("telecom"),
 });
 
 export const contactInfoSchema = z.object({
@@ -54,6 +64,7 @@ export interface Project {
   title: string;
   description: string;
   images: string[];
+  category?: ProjectCategory;
   createdAt?: Date;
   updatedAt?: Date;
 }

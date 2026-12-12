@@ -4,20 +4,22 @@
 <section id="hero" class="vx-hero" data-stage aria-label="PROFUSO, soluciones integrales">
   <div class="container vx-hero__grid">
     <div class="vx-hero__copy">
-      <h1 data-animate style="overflow-wrap: break-word; min-width: 0">Energía, telecomunicaciones y agua.</h1>
-      <p class="lead" data-animate style="--d: 90ms">
-        Proyectos industriales, urbanos y rurales en toda Colombia, desde 2019.
+      <a class="vx-bic" href="#about" data-animate aria-label="PROFUSO es Sociedad BIC, empresa con propósito">
+        <span class="vx-bic-plate vx-bic-plate--sm"><img src="/sociedades-bic-color.webp" alt="" width="732" height="316" /></span>
+        <span>Sociedad BIC, empresa con propósito</span>
+      </a>
+      <h1 data-animate style="overflow-wrap: break-word; min-width: 0; --d: 60ms">Gestión de Agua, Energía y Telecomunicaciones</h1>
+      <p class="lead" data-animate style="--d: 120ms">
+        Proyectos industriales, urbanos y rurales en Huila, Caquetá y Putumayo, desde 2019.
       </p>
       <div class="vx-actions" data-animate style="--d: 180ms">
         <a class="btn" href="#contact">Solicitar cotización</a>
-        <a class="btn btn--line" href="#projects">Ver proyectos</a>
+        <a class="btn btn--line" href="#services">Ver servicios</a>
       </div>
 
       <dl class="vx-stats ticks" data-animate style="--d: 270ms">
         <div><dt>Desde</dt><dd class="num">2019</dd></div>
-        <div><dt>Sectores</dt><dd class="num">3</dd></div>
-        <div><dt>Cobertura</dt><dd>Nacional</dd></div>
-        <div data-projects-stat hidden><dt>Proyectos</dt><dd class="num" data-projects-count></dd></div>
+        <div><dt>Cobertura</dt><dd>Huila, Caquetá y Putumayo</dd></div>
       </dl>
     </div>
 
@@ -62,21 +64,4 @@
 
 <script>
   import "@scripts/point-cloud";
-
-  // El conteo de proyectos sale de la misma API que llena la sección de proyectos.
-  function loadProjectCount() {
-    const cell = document.querySelector<HTMLElement>("[data-projects-stat]");
-    const out = document.querySelector<HTMLElement>("[data-projects-count]");
-    if (!cell || !out) return;
-    fetch("/api/projects")
-      .then((r) => (r.ok ? r.json() : []))
-      .then((list: unknown) => {
-        if (Array.isArray(list) && list.length > 0) {
-          out.textContent = String(list.length);
-          cell.hidden = false;
-        }
-      })
-      .catch(() => {});
-  }
-  document.addEventListener("astro:page-load", loadProjectCount);
 </script>

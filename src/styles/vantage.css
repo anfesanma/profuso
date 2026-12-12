@@ -298,7 +298,7 @@ select.input option { background: var(--color-paper-2); color: var(--color-ink);
 .vx-footer nav a:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: 0.3em; text-decoration-color: var(--color-rule-2); }
 .vx-footer__bic { justify-self: end; }
 @media (max-width: 60rem) { .vx-footer__bic { justify-self: start; } }
-.vx-footer__bic img { height: 56px; width: auto; }
+.vx-footer__bic .vx-bic-plate img { height: 48px; width: auto; }
 .vx-footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); color: var(--color-muted); font-size: var(--text-xs); }
 
 /* páginas de detalle */
@@ -333,6 +333,85 @@ select.input option { background: var(--color-paper-2); color: var(--color-ink);
 .vx-lightbox__btn:hover { background: var(--color-rule-2); }
 .vx-lightbox__close { position: absolute; top: var(--space-md); right: var(--space-md); }
 @media (max-width: 40rem) { .vx-lightbox__row { gap: var(--space-xs); } .vx-lightbox__img { max-width: 70vw; } }
+
+/* tema claro: logos blancos pasan a tinta */
+html[data-theme="light"] .vx-brand img, html[data-theme="light"] .vx-footer img.vx-footer__mark { filter: brightness(0) saturate(100%); opacity: 0.88; }
+html[data-theme="light"] .vx-proj__img img, html[data-theme="light"] .vx-photo img, html[data-theme="light"] .vx-ledger__stack img { filter: none; }
+
+/* selector de tema */
+.vx-theme { display: inline-flex; gap: var(--space-3xs); padding: var(--space-3xs); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule-2); }
+.vx-theme__btn { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-muted); cursor: pointer; transition: color var(--dur-short) var(--ease-out), background var(--dur-short) var(--ease-out); }
+.vx-theme__btn:hover { color: var(--color-ink); }
+.vx-theme__btn[aria-pressed="true"] { background: var(--color-paper-3); color: var(--color-ink); }
+
+/* Sociedad BIC: el logo oficial tiene letras azul oscuro, siempre va sobre una placa blanca */
+.vx-bic-plate { display: inline-grid; place-items: center; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-card); background: var(--color-bic-plate); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule); }
+.vx-bic-plate img { height: 56px; width: auto; }
+.vx-bic-plate--sm { padding: var(--space-2xs) var(--space-xs); }
+.vx-bic-plate--sm img { height: 26px; }
+.vx-bic { display: inline-flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-lg); color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: none; }
+.vx-bic:hover { color: var(--color-ink); }
+.vx-bic-card { max-width: 960px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-lg); align-items: start; margin-top: var(--space-xl); padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); }
+.vx-bic-card h3 { margin-bottom: var(--space-xs); }
+.vx-bic-card p { color: var(--color-ink-2); font-size: var(--text-sm); }
+@media (max-width: 40rem) { .vx-bic-card { grid-template-columns: minmax(0, 1fr); } .vx-theme__btn { width: 30px; height: 30px; } }
+
+/* botón flotante de WhatsApp (encima del chat) */
+.vx-wa { position: fixed; right: 24px; bottom: 96px; z-index: 50; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 6px 18px rgb(0 0 0 / 0.25); transition: transform var(--dur-short) var(--ease-out); }
+.vx-wa:hover { transform: scale(1.08); }
+.vx-wa:active { transform: scale(0.95); }
+
+/* términos y condiciones */
+.vx-legal { padding: calc(72px + var(--space-2xl)) 0 var(--section-gap); }
+.vx-legal h1 { font-size: clamp(2rem, 1.2rem + 2vw, 2.8rem); max-width: none; }
+.vx-legal .lead { margin-top: var(--space-md); color: var(--color-muted); }
+.vx-legal__body { max-width: 72ch; margin-top: var(--space-2xl); }
+.vx-legal__body h2 { font-size: var(--text-xl); max-width: none; margin: var(--space-xl) 0 var(--space-sm); }
+.vx-legal__body p, .vx-legal__body li { color: var(--color-ink-2); }
+.vx-legal__body p + p { margin-top: var(--space-sm); }
+.vx-legal__body ul { margin: var(--space-sm) 0 0; padding-inline-start: 1.2em; display: grid; gap: var(--space-2xs); }
+.vx-check { display: flex; gap: var(--space-sm); align-items: flex-start; font-size: var(--text-sm); color: var(--color-ink-2); }
+.vx-check input { margin-top: 0.25em; width: 18px; height: 18px; accent-color: var(--color-accent); flex: none; }
+
+/* quiénes somos: etiquetas, lo que hacemos, misión y visión */
+.vx-tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; margin: var(--space-lg) 0 0; padding: 0; }
+.vx-tags li { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule-2); color: var(--color-ink); font-size: var(--text-sm); font-weight: 400; }
+.vx-subhead { font-size: var(--text-xl); max-width: none; margin-bottom: var(--space-md); }
+@media (min-width: 60.01rem) { .vx-about { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.vx-mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); aspect-ratio: 4 / 3; }
+.vx-mosaic img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-card); background: var(--color-slot); }
+.vx-mosaic__tall { grid-row: 1 / 3; }
+.vx-does { margin-top: var(--space-3xl); }
+.vx-does__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); list-style: none; margin: 0; padding: 0; }
+.vx-does__list li { display: grid; align-content: start; gap: var(--space-sm); }
+.vx-does__img { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-card); background: var(--color-slot); margin-bottom: var(--space-xs); }
+.vx-does__img img { width: 100%; height: 100%; object-fit: cover; }
+.vx-does__list b { font-weight: 400; color: var(--color-ink); font-size: var(--text-lg); line-height: 1.3; }
+.vx-does__list p { color: var(--color-ink-2); font-size: var(--text-sm); }
+.vx-purpose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-3xl); }
+.vx-purpose__card { padding: var(--space-xl); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.vx-purpose__card p { color: var(--color-ink-2); max-width: 60ch; }
+.vx-purpose__card--hi { background: var(--color-accent); border-color: transparent; }
+.vx-purpose__card--hi h3, .vx-purpose__card--hi p { color: var(--color-accent-ink); }
+@media (max-width: 60rem) {
+  .vx-does__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vx-purpose { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .vx-does__list { grid-template-columns: minmax(0, 1fr); }
+  .vx-purpose__card { padding: var(--space-lg); }
+}
+
+/* galería: fila curva de fotos de campo */
+.vx-gallery-band { padding-bottom: var(--space-xl); overflow: clip; }
+.vx-gallery-band__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.vx-gallery-band__stage { height: clamp(300px, 34vw, 480px); width: 100%; margin-top: var(--space-lg); }
+.vx-filter { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.vx-filter__btn { min-height: 40px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-ink-2); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule-2); font: 400 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: background var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.vx-filter__btn:hover { color: var(--color-ink); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-ink-2); }
+.vx-filter__btn[aria-pressed="true"] { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: none; }
+.btn--line[aria-pressed="true"] { background: var(--color-paper-3); }
+.vx-proj-filter { margin-bottom: var(--space-2xl); }
 
 /* revelado: una sola entrada, visible sin JavaScript */
 html.js [data-animate] { opacity: 0; transform: translateY(14px); transition: opacity 700ms var(--ease-out) var(--d, 0ms), transform 700ms var(--ease-out) var(--d, 0ms); }

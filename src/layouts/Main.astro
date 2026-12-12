@@ -4,6 +4,7 @@ import Header from "@components/layout/Header.astro";
 import Footer from "@components/layout/Footer.astro";
 import Maintenance from "@components/Maintenance.astro";
 import ChatWidget from "@components/ChatWidget";
+import WhatsAppButton from "@components/WhatsAppButton.astro";
 
 import { ClientRouter } from "astro:transitions";
 
@@ -43,17 +44,32 @@ const maintenanceMode = (process.env.MAINTENANCE_MODE || import.meta.env.MAINTEN
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet" />
     <script is:inline>
-      document.documentElement.classList.add("js");
-      document.addEventListener("astro:after-swap", function () {
-        document.documentElement.classList.add("js");
-      });
+      // Tema: "light" | "dark" | "system" (por defecto). Se aplica antes de pintar para evitar parpadeo.
+      (function () {
+        var mq = window.matchMedia("(prefers-color-scheme: light)");
+        function pref() { try { return localStorage.getItem("vx-theme") || "system"; } catch (e) { return "system"; } }
+        function apply() {
+          var p = pref();
+          var t = p === "system" ? (mq.matches ? "light" : "dark") : p;
+          var el = document.documentElement;
+          el.dataset.theme = t;
+          el.dataset.themePref = p;
+          el.classList.add("js");
+        }
+        window.__vxApplyTheme = apply;
+        apply();
+        document.addEventListener("astro:after-swap", apply);
+        mq.addEventListener("change", function () {
+          if (pref() === "system") { apply(); document.dispatchEvent(new Event("vx:theme")); }
+        });
+      })();
     </script>
 
     <!-- Favicons -->
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/profuso-circle.webp" />
 
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
   </head>
   <body>
     {maintenanceMode ? (
@@ -69,6 +85,7 @@ const maintenanceMode = (process.env.MAINTENANCE_MODE || import.meta.env.MAINTEN
         </main>
 
         <Footer />
+        <WhatsAppButton />
         <ChatWidget client:only="react" />
         <script>
           import "@scripts/scroll-animations";

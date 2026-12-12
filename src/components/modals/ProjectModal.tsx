@@ -3,7 +3,7 @@ import ImageCropper from "@components/ui/ImageCropper";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { projectSchema } from "@lib/models";
+import { projectSchema, PROJECT_CATEGORIES } from "@lib/models";
 import { useImageManager } from "@lib/hooks/useImageManager";
 import { uploadBlob, deleteRemoteImage } from "@lib/utils/uploadUtils";
 import ConfirmModal from "@components/ui/ConfirmModal";
@@ -50,7 +50,7 @@ export default function ProjectModal({ open, onClose, onSave, initialProject }: 
     formState: { isSubmitting },
   } = useForm<ProjectForm>({
     resolver: zodResolver(projectSchema) as any,
-    defaultValues: { title: "", description: "", images: [] },
+    defaultValues: { title: "", description: "", images: [], category: "telecom" },
   });
 
   const images = watch("images");
@@ -74,9 +74,10 @@ export default function ProjectModal({ open, onClose, onSave, initialProject }: 
           title: initialProject.title || "",
           description: initialProject.description || "",
           images: initialProject.images || [],
+          category: initialProject.category || "telecom",
         });
       } else {
-        reset({ title: "", description: "", images: [] });
+        reset({ title: "", description: "", images: [], category: "telecom" });
       }
     }
   }, [open, initialProject, reset]);
@@ -175,6 +176,19 @@ export default function ProjectModal({ open, onClose, onSave, initialProject }: 
               className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
               placeholder="Ingresa el título del proyecto"
             />
+          </div>
+
+          {/* Área */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-300 mb-2">Área</label>
+            <select
+              {...register("category")}
+              className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg text-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+            >
+              {PROJECT_CATEGORIES.map((c) => (
+                <option key={c.id} value={c.id}>{c.label}</option>
+              ))}
+            </select>
           </div>
 
           {/* Descripción */}

@@ -1,29 +1,102 @@
 ---
 const year = 2019;
+
+const tags = ["Energía solar", "Energía eléctrica", "Agua potable", "Telecomunicaciones"];
+
+const services = [
+  {
+    title: "Energía solar",
+    img: "/proyectos/solar-01.webp",
+    alt: "Panel solar instalado junto a una vivienda rural",
+    text: "Diseño e instalación de sistemas solares fotovoltaicos para hogares, fincas y empresas, incluido el bombeo solar de agua.",
+  },
+  {
+    title: "Energía eléctrica",
+    img: "/proyectos/electrica-03.webp",
+    alt: "Planta eléctrica instalada",
+    text: "Instalación y mantenimiento de sistemas eléctricos y plantas eléctricas.",
+  },
+  {
+    title: "Agua potable",
+    img: "/proyectos/agua-05.webp",
+    alt: "Perforación nocturna de un pozo profundo",
+    text: "Estudios geofísicos, diseño, perforación y rehabilitación de pozos profundos para abastecer de agua.",
+  },
+  {
+    title: "Telecomunicaciones",
+    img: "/proyectos/telecom-04.webp",
+    alt: "Técnico configurando equipos de telecomunicaciones en un rack",
+    text: "Redes, radiocomunicaciones y comunicaciones aeronáuticas.",
+  },
+];
 ---
 
 <section id="about" class="section" aria-label="Quiénes somos">
-  <div class="container vx-about">
-    <div class="vx-figure ticks" data-animate>
-      <span class="vx-figure__num num">{year}</span>
-      <p class="vx-figure__cap">Desde este año brindamos soluciones integrales para el desarrollo sostenible.</p>
+  <div class="container">
+    <div class="vx-about">
+      <div data-animate>
+        <h2>Quiénes somos</h2>
+        <p>
+          Desde {year}, en PROFUSO S.A.S. BIC desarrollamos soluciones en energía solar, energía eléctrica, agua potable
+          y telecomunicaciones para proyectos industriales, urbanos y rurales, con personal competente y comprometido
+          con la calidad de cada trabajo.
+        </p>
+        <ul class="vx-tags" aria-label="Áreas de trabajo">
+          {tags.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+
+      <div class="vx-mosaic" data-animate style="--d: 90ms">
+        <img class="vx-mosaic__tall" src="/proyectos/telecom-01.webp" alt="Torre de telecomunicaciones vista desde abajo" loading="lazy" />
+        <img src="/proyectos/agua-02.webp" alt="Equipo de perforación de pozo profundo en campo abierto" loading="lazy" />
+        <img src="/proyectos/solar-02.webp" alt="Sistema solar con su gabinete junto a una escuela rural" loading="lazy" />
+      </div>
     </div>
 
-    <div data-animate style="--d: 90ms">
-      <h2>Quiénes somos</h2>
-      <p>
-        Desde {year}, PROFUSO desarrolla soluciones integrales para proyectos industriales, urbanos y rurales en toda
-        Colombia.
-      </p>
-      <p>
-        Nuestra misión es ofrecer servicios de alta calidad en energía, telecomunicaciones y agua, asegurando la
-        satisfacción de nuestros clientes y promoviendo la sostenibilidad.
-      </p>
-      <ul class="vx-rules">
-        <li>Cobertura a nivel nacional</li>
-        <li>Soluciones energéticas eficientes</li>
-        <li>Gestión integral del agua</li>
+    <div class="vx-does" data-animate>
+      <h3 class="vx-subhead">Lo que hacemos</h3>
+      <ul class="vx-does__list">
+        {services.map((s) => (
+          <li>
+            <div class="vx-does__img"><img src={s.img} alt={s.alt} loading="lazy" /></div>
+            <b>{s.title}</b>
+            <p>{s.text}</p>
+          </li>
+        ))}
       </ul>
+    </div>
+
+    <div class="vx-purpose" data-animate>
+      <div class="vx-purpose__card">
+        <h3 class="vx-subhead">Misión</h3>
+        <p>
+          Brindar soluciones integrales en telecomunicaciones, comunicaciones aeronáuticas, radiocomunicaciones, equipos
+          tecnológicos, sistemas eléctricos, energías renovables y agua subterránea, con servicios confiables, seguros y
+          oportunos para nuestros clientes en todo el país. Nos apoyamos en personal competente, en el uso eficiente de
+          los recursos y en el cumplimiento de la ley, y como Sociedad BIC buscamos que nuestro trabajo también deje algo
+          bueno en las comunidades donde llegamos.
+        </p>
+      </div>
+      <div class="vx-purpose__card vx-purpose__card--hi">
+        <h3 class="vx-subhead">Visión</h3>
+        <p>
+          En 2030 PROFUSO será una empresa reconocida en el país por sus soluciones en tecnología, energía y agua, por
+          la calidad de su trabajo, la mejora continua de sus procesos y su compromiso con la sostenibilidad y el
+          bienestar de sus trabajadores.
+        </p>
+      </div>
+    </div>
+
+    <div class="vx-bic-card" data-animate>
+      <span class="vx-bic-plate"><img src="/sociedades-bic-color.webp" alt="Sociedades BIC, empresas con propósito" width="732" height="316" loading="lazy" /></span>
+      <div>
+        <h3>Somos Sociedad BIC</h3>
+        <p>
+          Somos una Sociedad de Beneficio e Interés Colectivo. Además de buscar resultados como empresa, nos
+          comprometemos con buenas prácticas con nuestros trabajadores, con las comunidades donde llegamos y con el medio
+          ambiente, en especial con el uso responsable del agua subterránea.
+        </p>
+      </div>
     </div>
   </div>
 </section>

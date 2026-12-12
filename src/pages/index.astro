@@ -6,12 +6,14 @@ import Services from "@components/sections/Services";
 import Projects from "@components/sections/Projects";
 import Contact from "@components/sections/Contact";
 import PQRs from "@components/sections/PQRs";
+import Gallery from "@components/sections/Gallery";
 ---
 <Layout title="PROFUSO - Soluciones Integrales">
   <div id="page-content">
     <Hero />
-    <Projects client:idle />
     <Services client:idle />
+    <Gallery client:visible />
+    <Projects client:idle />
     <About />
     <Contact client:idle />
     <PQRs client:idle />

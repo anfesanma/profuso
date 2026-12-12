@@ -376,7 +376,7 @@ export function initPointCloud(root: HTMLElement): Engine | null {
   const lo = readColor("--point-lo", [66, 84, 108]);
   const mid = readColor("--point-mid", [128, 150, 172]);
   const hi = readColor("--point-hi", [232, 244, 250]);
-  const lime = readColor("--color-accent", [196, 240, 90]);
+  const lime = readColor("--color-accent", [64, 160, 220]);
 
   const LUT = 64;
   const lut: RGB[] = [];
@@ -669,5 +669,7 @@ function boot() {
 }
 
 document.addEventListener("astro:page-load", boot);
+// Al cambiar el tema se releen los colores de los tokens.
+document.addEventListener("vx:theme", boot);
 if (document.readyState !== "loading") boot();
 else document.addEventListener("DOMContentLoaded", boot, { once: true });
