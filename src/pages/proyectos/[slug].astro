@@ -1,0 +1,54 @@
+---
+import Layout from "@layouts/Main.astro";
+import DetailGallery from "@components/detail/DetailGallery.astro";
+import { getAllProjects } from "@lib/repositories/projectRepository";
+import { PROJECT_CATEGORIES } from "@lib/models";
+import { slugify, metaDescription, breadcrumbSchema } from "@lib/seo";
+
+const { slug } = Astro.params;
+const projects = await getAllProjects();
+const project = projects.find((p) => slugify(p.title) === slug);
+if (!project) return Astro.rewrite("/404");
+
+const area = PROJECT_CATEGORIES.find((c) => c.id === (project.category ?? "telecom"))?.label ?? "Proyecto";
+const path = `/proyectos/${slug}`;
+const title = `${project.title}: ${area.toLowerCase()} | PROFUSO`;
+---
+
+<Layout
+  title={title}
+  description={metaDescription(project.description ?? `Proyecto de ${area.toLowerCase()} realizado por PROFUSO.`)}
+  image={project.images?.[0]}
+  type="article"
+  jsonLd={breadcrumbSchema([
+    { name: "Inicio", path: "/" },
+    { name: "Proyectos", path: "/#projects" },
+    { name: project.title, path },
+  ])}
+>
+  <section id="projects" class="vx-detail">
+    <div class="container vx-detail__grid">
+      <div class="vx-detail__media" data-animate>
+        <DetailGallery images={project.images ?? []} title={project.title} slider="project-slider" gallery="project-gallery" />
+      </div>
+
+      <article class="vx-detail__body" data-animate style="--d: 90ms">
+        <a href="/#projects" class="link vx-detail__back">Volver a proyectos</a>
+        <h1 transition:name={`title-${slug}`}>{project.title}</h1>
+        <p class="hint">{area}</p>
+        {project.description && <p class="lead" transition:name={`desc-${slug}`}>{project.description}</p>}
+        <div class="vx-actions">
+          <a href="/#contact" class="btn">Iniciar un proyecto similar</a>
+          <a href="/#projects" class="btn btn--line">Ver más proyectos</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    import '@scripts/image-gallery';
+  </script>
+  <script>
+    import '@scripts/detail-navigation';
+  </script>
+</Layout>

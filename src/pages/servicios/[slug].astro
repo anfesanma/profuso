@@ -1,0 +1,60 @@
+---
+import Layout from "@layouts/Main.astro";
+import DetailGallery from "@components/detail/DetailGallery.astro";
+import { getAllServices } from "@lib/repositories/serviceRepository";
+import { slugify, metaDescription, breadcrumbSchema, serviceSchema } from "@lib/seo";
+
+const { slug } = Astro.params;
+const services = await getAllServices();
+const service = services.find((s) => slugify(s.title) === slug);
+if (!service) return Astro.rewrite("/404");
+
+const path = `/servicios/${slug}`;
+const title = `${service.title} en Huila, Caquetá y Putumayo | PROFUSO`;
+---
+
+<Layout
+  title={title}
+  description={metaDescription(service.description)}
+  image={service.images?.[0]}
+  jsonLd={[
+    serviceSchema({ title: service.title, description: service.description, path, image: service.images?.[0] }),
+    breadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Servicios", path: "/#services" },
+      { name: service.title, path },
+    ]),
+  ]}
+>
+  <section id="services" class="vx-detail">
+    <div class="container vx-detail__grid">
+      <div class="vx-detail__media" data-animate>
+        <DetailGallery images={service.images ?? []} title={service.title} slider="detail-slider" gallery="service-gallery" />
+      </div>
+
+      <article class="vx-detail__body" data-animate style="--d: 90ms">
+        <a href="/#services" class="link vx-detail__back">Volver a servicios</a>
+        <h1 transition:name={`title-${slug}`}>{service.title}</h1>
+        <p class="lead" transition:name={`desc-${slug}`}>{service.description}</p>
+
+        {service.items?.length > 0 && (
+          <ul class="vx-rules vx-rules--small">
+            {service.items.map((item) => <li>{item}</li>)}
+          </ul>
+        )}
+
+        <div class="vx-actions">
+          <a href="/#contact" class="btn">Solicitar este servicio</a>
+          <a href="/#services" class="btn btn--line">Ver más servicios</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    import '@scripts/image-gallery';
+  </script>
+  <script>
+    import '@scripts/detail-navigation';
+  </script>
+</Layout>

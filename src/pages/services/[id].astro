@@ -1,53 +1,10 @@
 ---
-import Layout from "@layouts/Main.astro";
-import DetailGallery from "@components/detail/DetailGallery.astro";
+// URL antigua por índice (/services/0): redirige con 301 a la URL legible.
+import { getAllServices } from "@lib/repositories/serviceRepository";
+import { slugify } from "@lib/seo";
 
-type Service = {
-  title: string;
-  description: string;
-  items: string[];
-  images: string[];
-  fromColor: string;
-  toColor: string;
-};
-
-const { id } = Astro.params;
-const res = await fetch(`${Astro.url.origin}/api/services`);
-const services: Service[] = await res.json();
-const service = services[Number(id)];
-if (!service) throw new Error("Servicio no encontrado");
+const services = await getAllServices();
+const service = services[Number(Astro.params.id)];
+if (!service) return Astro.rewrite("/404");
+return Astro.redirect(`/servicios/${slugify(service.title)}`, 301);
 ---
-
-<Layout title={`PROFUSO - ${service.title}`} description={service.description}>
-  <section id="services" class="vx-detail">
-    <div class="container vx-detail__grid">
-      <div class="vx-detail__media" data-animate>
-        <DetailGallery images={service.images ?? []} title={service.title} slider="detail-slider" gallery="service-gallery" />
-      </div>
-
-      <article class="vx-detail__body" data-animate style="--d: 90ms">
-        <a href="/#services" class="link vx-detail__back">Volver a servicios</a>
-        <h1 transition:name={`title-${id}`}>{service.title}</h1>
-        <p class="lead" transition:name={`desc-${id}`}>{service.description}</p>
-
-        {service.items?.length > 0 && (
-          <ul class="vx-rules vx-rules--small">
-            {service.items.map((item) => <li>{item}</li>)}
-          </ul>
-        )}
-
-        <div class="vx-actions">
-          <a href="/#contact" class="btn">Solicitar este servicio</a>
-          <a href="/#services" class="btn btn--line">Ver más servicios</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <script>
-    import '@scripts/image-gallery';
-  </script>
-  <script>
-    import '@scripts/detail-navigation';
-  </script>
-</Layout>

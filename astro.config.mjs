@@ -6,6 +6,7 @@ import clerk from "@clerk/astro";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
+  site: "https://profuso.co",
   output: "server",
   adapter: node({ mode: "standalone" }),
   integrations: [

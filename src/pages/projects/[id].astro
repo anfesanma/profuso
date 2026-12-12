@@ -1,43 +1,10 @@
 ---
-import Layout from "@layouts/Main.astro";
-import DetailGallery from "@components/detail/DetailGallery.astro";
+// URL antigua por índice (/projects/0): redirige con 301 a la URL legible para no perder enlaces ni posicionamiento.
+import { getAllProjects } from "@lib/repositories/projectRepository";
+import { slugify } from "@lib/seo";
 
-type Project = {
-  title: string;
-  description?: string;
-  images?: string[];
-};
-
-const { id } = Astro.params;
-const res = await fetch(`${Astro.url.origin}/api/projects`);
-const projects: Project[] = await res.json();
-const project = projects[Number(id)];
-if (!project) throw new Error("Proyecto no encontrado");
+const projects = await getAllProjects();
+const project = projects[Number(Astro.params.id)];
+if (!project) return Astro.rewrite("/404");
+return Astro.redirect(`/proyectos/${slugify(project.title)}`, 301);
 ---
-
-<Layout title={`PROFUSO - ${project.title}`} description={project.description ?? "Detalles del proyecto realizado por PROFUSO"}>
-  <section id="projects" class="vx-detail">
-    <div class="container vx-detail__grid">
-      <div class="vx-detail__media" data-animate>
-        <DetailGallery images={project.images ?? []} title={project.title} slider="project-slider" gallery="project-gallery" />
-      </div>
-
-      <article class="vx-detail__body" data-animate style="--d: 90ms">
-        <a href="/#projects" class="link vx-detail__back">Volver a proyectos</a>
-        <h1 transition:name={`title-${id}`}>{project.title}</h1>
-        {project.description && <p class="lead" transition:name={`desc-${id}`}>{project.description}</p>}
-        <div class="vx-actions">
-          <a href="/#contact" class="btn">Iniciar un proyecto similar</a>
-          <a href="/#projects" class="btn btn--line">Ver más proyectos</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <script>
-    import '@scripts/image-gallery';
-  </script>
-  <script>
-    import '@scripts/detail-navigation';
-  </script>
-</Layout>

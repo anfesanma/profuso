@@ -7,8 +7,16 @@ import Projects from "@components/sections/Projects";
 import Contact from "@components/sections/Contact";
 import PQRs from "@components/sections/PQRs";
 import Gallery from "@components/sections/Gallery";
+import { organizationSchema } from "@lib/seo";
+import { getAllSocialLinks } from "@lib/repositories/socialRepository";
+
+// Redes sociales de la base de datos como sameAs; si la base no responde, la página sigue.
+let sameAs: string[] = [];
+try {
+  sameAs = (await getAllSocialLinks()).map((s) => s.url).filter((u) => /^https?:\/\//.test(u));
+} catch {}
 ---
-<Layout title="PROFUSO - Soluciones Integrales">
+<Layout jsonLd={organizationSchema(sameAs)}>
   <div id="page-content">
     <Hero />
     <Services client:idle />

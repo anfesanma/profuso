@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useFetchData } from "@lib/hooks/useFetchData";
 import SectionHeader from "@components/ui/SectionHeader";
 import type { Service } from "@lib/models";
+import { slugify } from "@lib/seo";
 
 export default function Services() {
   const { data: services, error } = useFetchData<Service>("/api/services");
@@ -52,7 +53,7 @@ export default function Services() {
                       </div>
                     )}
 
-                    <a className="link" href={`/services/${index}`}>
+                    <a className="link" href={`/servicios/${slugify(service.title)}`}>
                       Ver servicio
                     </a>
                   </div>

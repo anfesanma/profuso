@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useFetchData } from "@lib/hooks/useFetchData";
 import SectionHeader from "@components/ui/SectionHeader";
 import { PROJECT_CATEGORIES, type ProjectCategory } from "@lib/models";
+import { slugify } from "@lib/seo";
 
 interface Project {
   title: string;
@@ -19,7 +20,6 @@ export default function Projects() {
   const [all, setAll] = useState(false);
   const [filter, setFilter] = useState<ProjectCategory | "all">("all");
 
-  // El índice original se conserva: la página de detalle /projects/[índice] depende de él.
   const indexed = projects.map((project, index) => ({ project, index }));
   const filtered =
     filter === "all" ? indexed : indexed.filter(({ project }) => (project.category ?? "telecom") === filter);
@@ -77,7 +77,7 @@ export default function Projects() {
                 </div>
                 <div className="vx-proj__meta">
                   <h3>{project.title}</h3>
-                  <a className="link" href={`/projects/${index}`}>
+                  <a className="link" href={`/proyectos/${slugify(project.title)}`}>
                     Ver proyecto
                   </a>
                   {project.description && <p>{project.description}</p>}
