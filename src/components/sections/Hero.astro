@@ -1,138 +1,67 @@
 ---
-import "@styles/hero.css";
-
-// Paradas del recorrido, en el orden de servicios de PROFUSO. Textos de la sección «Lo que hacemos».
-const stops = [
-  {
-    n: 1,
-    label: "Solar",
-    title: "Energía solar",
-    text: "Diseño e instalación de sistemas solares fotovoltaicos para hogares, fincas y empresas, incluido el bombeo solar de agua.",
-    href: "/servicios/energia-solar",
-  },
-  {
-    n: 2,
-    label: "Agua",
-    title: "Agua potable",
-    text: "Estudios geofísicos, diseño, perforación y rehabilitación de pozos profundos para abastecer de agua.",
-    href: "/servicios/agua-y-saneamiento",
-  },
-  {
-    n: 3,
-    label: "Telecom",
-    title: "Telecomunicaciones",
-    text: "Redes, radiocomunicaciones y comunicaciones aeronáuticas.",
-    href: "/servicios/telecomunicaciones",
-  },
-  {
-    n: 4,
-    label: "Eléctrica",
-    title: "Energía eléctrica",
-    text: "Instalación y mantenimiento de sistemas eléctricos y plantas eléctricas.",
-    href: "/servicios/electricidad-y-respaldo-energetico",
-  },
-];
-const callouts = [
-  { id: 1, name: "Campo solar", area: "Energía solar" },
-  { id: 2, name: "Pozo profundo y acuífero", area: "Agua potable" },
-  { id: 3, name: "Torre de comunicaciones", area: "Telecomunicaciones" },
-  { id: 4, name: "Línea de transmisión", area: "Energía eléctrica" },
-];
 ---
 
-<section id="hero" class="vx-hero story-scene" data-hero3d aria-label="PROFUSO, soluciones integrales">
-  <!-- Activa el recorrido antes del primer pintado: sin esto el hero cambia de layout al cargar el JS
-       (CLS ≈ 0.9). El CSS solo aplica el modo recorrido sin movimiento reducido y con altura suficiente;
-       si three.js falla, data-depth-error devuelve el layout estático. -->
-  <script is:inline>document.currentScript.parentElement.setAttribute("data-scrub", "");</script>
-  <div class="vx-hero__stage" data-stage>
-    <!-- Póster: un render del primer encuadre. Queda sin WebGL, con movimiento reducido y hasta el primer cuadro. -->
-    <picture class="vx-poster vx-poster--dark" aria-hidden="true">
-      <source media="(max-width: 56rem)" srcset="/hero/poster-dark-tall.webp" />
-      <img src="/hero/poster-dark-wide.webp" alt="" width="1600" height="1000" decoding="async" loading="lazy" />
-    </picture>
-    <picture class="vx-poster vx-poster--light" aria-hidden="true">
-      <source media="(max-width: 56rem)" srcset="/hero/poster-light-tall.webp" />
-      <img src="/hero/poster-light-wide.webp" alt="" width="1600" height="1000" decoding="async" loading="lazy" />
-    </picture>
-    <canvas
-      data-depth
-      role="img"
-      aria-label="Escaneo de un terreno con un campo solar, un pozo profundo, torres de comunicaciones y una línea de transmisión"
-    ></canvas>
-
-    {
-      callouts.map((c) => (
-        <div class="vx-callout" data-callout={c.id} data-on="false" aria-hidden="true">
-          <span class="vx-callout__dot" />
-          <span class="vx-callout__line" />
-          <span class="vx-callout__card">
-            <b>{c.name}</b>
-            <small>{c.area}</small>
-          </span>
-        </div>
-      ))
-    }
-
-    <div class="container vx-hero__layout">
-      <div class="vx-hero__copy">
-        <a class="vx-bic" href="#about" aria-label="PROFUSO es Sociedad BIC, empresa con propósito">
-          <span class="vx-bic-plate vx-bic-plate--sm"><img src="/sociedades-bic-color-sm.webp" alt="" width="260" height="112" fetchpriority="high" /></span>
-          <span>Sociedad BIC, empresa con propósito</span>
-        </a>
-        <h1>Gestión de Agua, Energía y Telecomunicaciones</h1>
-        <p class="lead">
-          Proyectos industriales, urbanos y rurales en Huila, Caquetá y Putumayo, desde 2019.
-        </p>
-        <div class="vx-actions">
-          <a class="btn" href="#contact">Solicitar cotización</a>
-          <a class="btn btn--line" href="#services">Ver servicios</a>
-        </div>
-        <dl class="vx-stats ticks">
-          <div><dt>Desde</dt><dd class="num">2019</dd></div>
-          <div><dt>Cobertura</dt><dd>Huila, Caquetá y Putumayo</dd></div>
-        </dl>
-        <p class="vx-hero__hint" aria-hidden="true">Baja para recorrer el terreno</p>
+<section id="hero" class="vx-hero" data-stage aria-label="PROFUSO, soluciones integrales">
+  <div class="container vx-hero__grid">
+    <div class="vx-hero__copy">
+      <a class="vx-bic" href="#about" data-animate aria-label="PROFUSO es Sociedad BIC, empresa con propósito">
+        <span class="vx-bic-plate vx-bic-plate--sm"><img src="/sociedades-bic-color.webp" alt="" width="732" height="316" /></span>
+        <span>Sociedad BIC, empresa con propósito</span>
+      </a>
+      <h1 data-animate style="overflow-wrap: break-word; min-width: 0; --d: 60ms">Gestión de Agua, Energía y Telecomunicaciones</h1>
+      <p class="lead" data-animate style="--d: 120ms">
+        Proyectos industriales, urbanos y rurales en Huila, Caquetá y Putumayo, desde 2019.
+      </p>
+      <div class="vx-actions" data-animate style="--d: 180ms">
+        <a class="btn" href="#contact">Solicitar cotización</a>
+        <a class="btn btn--line" href="#services">Ver servicios</a>
       </div>
 
-      <ol class="vx-stops" aria-label="Lo que hacemos">
-        {
-          stops.map((s) => (
-            <li class="vx-stop optic" data-stop={s.n}>
-              <div class="vx-stop__body">
-                <span class="vx-stop__num num">
-                  0{s.n}<span class="u"> / 04</span>
-                </span>
-                <p class="vx-stop__title">{s.title}</p>
-                <p class="vx-stop__text">{s.text}</p>
-                <a class="link vx-stop__link" href={s.href}>
-                  Ver {s.title.toLowerCase()}
-                </a>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
+      <dl class="vx-stats ticks" data-animate style="--d: 270ms">
+        <div><dt>Desde</dt><dd class="num">2019</dd></div>
+        <div><dt>Cobertura</dt><dd>Huila, Caquetá y Putumayo</dd></div>
+      </dl>
+    </div>
 
-      <nav class="vx-tour optic" aria-label="Paradas del recorrido">
-        <div class="optic-row">
-          {
-            stops.map((s) => (
-              <button type="button" data-go={s.n}>
-                <span class="num" aria-hidden="true">0{s.n}</span> {s.label}
-              </button>
-            ))
-          }
-          <a href="#services" class="vx-tour__skip" aria-label="Saltar recorrido">
-            <span class="vx-tour__skip-text">Saltar recorrido</span>
-            <span class="vx-tour__skip-arrow" aria-hidden="true">↓</span>
-          </a>
-        </div>
-      </nav>
+    <div class="vx-cloud" data-point-cloud>
+      <canvas role="img" aria-label="Escaneo de un terreno con líneas de energía, torres de comunicaciones y cauces de agua"></canvas>
+
+      <div class="vx-callout" data-callout="1" data-on="false" aria-hidden="true">
+        <span class="vx-callout__dot"></span><span class="vx-callout__line"></span>
+        <span class="vx-callout__card"><b>Línea de transmisión</b><small>Energía</small></span>
+      </div>
+      <div class="vx-callout" data-callout="2" data-on="false" aria-hidden="true">
+        <span class="vx-callout__dot"></span><span class="vx-callout__line"></span>
+        <span class="vx-callout__card"><b>Torre de comunicaciones</b><small>Telecomunicaciones</small></span>
+      </div>
+      <div class="vx-callout" data-callout="3" data-on="false" aria-hidden="true">
+        <span class="vx-callout__dot"></span><span class="vx-callout__line"></span>
+        <span class="vx-callout__card"><b>Tanque de almacenamiento</b><small>Agua</small></span>
+      </div>
+    </div>
+
+    <div class="vx-layers-wrap">
+      <ul class="vx-layers" aria-label="Capas del terreno">
+        <li>
+          <button type="button" role="switch" aria-checked="true" data-layer="1" class="vx-switch">
+            Energía <span class="vx-switch__track" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" role="switch" aria-checked="true" data-layer="2" class="vx-switch">
+            Telecomunicaciones <span class="vx-switch__track" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" role="switch" aria-checked="true" data-layer="3" class="vx-switch">
+            Agua <span class="vx-switch__track" aria-hidden="true"></span>
+          </button>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
 
 <script>
-  import "@scripts/hero/boot";
+  import "@scripts/point-cloud";
 </script>

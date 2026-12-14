@@ -19,7 +19,7 @@ import Layout from "@layouts/Admin.astro";
       
       <!-- Botón para cerrar sesión e ir al inicio -->
       <button 
-        onclick="window.profusoSignOut().catch(() => { window.location.href = '/' })"
+        onclick="Clerk.signOut().then(() => window.location.href = '/')"
         class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium transition"
       >
         Ir al inicio

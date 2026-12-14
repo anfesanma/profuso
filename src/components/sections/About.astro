@@ -1,5 +1,4 @@
 ---
-import { avifOf } from "@lib/media";
 const year = 2019;
 
 const tags = ["Energía solar", "Agua potable", "Telecomunicaciones", "Energía eléctrica"];
@@ -48,9 +47,9 @@ const services = [
       </div>
 
       <div class="vx-mosaic" data-animate style="--d: 90ms">
-        <picture data-avif><source type="image/avif" srcset={avifOf("/proyectos/telecom-01.webp")} /><img class="vx-mosaic__tall" src="/proyectos/telecom-01.webp" alt="Torre de telecomunicaciones vista desde abajo" loading="lazy" /></picture>
-        <picture data-avif><source type="image/avif" srcset={avifOf("/proyectos/agua-02.webp")} /><img src="/proyectos/agua-02.webp" alt="Equipo de perforación de pozo profundo en campo abierto" loading="lazy" /></picture>
-        <picture data-avif><source type="image/avif" srcset={avifOf("/proyectos/solar-02.webp")} /><img src="/proyectos/solar-02.webp" alt="Sistema solar con su gabinete junto a una escuela rural" loading="lazy" /></picture>
+        <img class="vx-mosaic__tall" src="/proyectos/telecom-01.webp" alt="Torre de telecomunicaciones vista desde abajo" loading="lazy" />
+        <img src="/proyectos/agua-02.webp" alt="Equipo de perforación de pozo profundo en campo abierto" loading="lazy" />
+        <img src="/proyectos/solar-02.webp" alt="Sistema solar con su gabinete junto a una escuela rural" loading="lazy" />
       </div>
     </div>
 
@@ -59,7 +58,7 @@ const services = [
       <ul class="vx-does__list">
         {services.map((s) => (
           <li>
-            <div class="vx-does__img"><picture data-avif><source type="image/avif" srcset={avifOf(s.img)} /><img src={s.img} alt={s.alt} loading="lazy" /></picture></div>
+            <div class="vx-does__img"><img src={s.img} alt={s.alt} loading="lazy" /></div>
             <b>{s.title}</b>
             <p>{s.text}</p>
           </li>
@@ -89,7 +88,7 @@ const services = [
     </div>
 
     <div class="vx-bic-card" data-animate>
-      <span class="vx-bic-plate"><img src="/sociedades-bic-color-sm.webp" alt="Sociedades BIC, empresas con propósito" width="260" height="112" loading="lazy" /></span>
+      <span class="vx-bic-plate"><img src="/sociedades-bic-color.webp" alt="Sociedades BIC, empresas con propósito" width="732" height="316" loading="lazy" /></span>
       <div>
         <h3>Somos Sociedad BIC</h3>
         <p>
