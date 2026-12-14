@@ -1,5 +1,5 @@
 /* Hallmark · shape: Split Studio · genre: modern-minimal · theme: Vantage (deal by request) · job: hire · draw: 7a8fce
- * hero: Stage (swapped from Index: the theme's point cloud is the signature) · nav: banner over a retracting bar · footer: colophon block · imagery: the client's project photographs plus a generated terrain scan · signature: a terrain scan with energy, telecom and water layers the visitor switches on and off · vantage: terrain/steel
+ * hero: Stage (swapped from Index: the theme's point cloud is the signature) · nav: banner over a retracting bar · footer: colophon block · imagery: the client's project photographs plus a generated terrain scan · signature: a 3D terrain scan (three.js) the camera tours on scroll: solar, water, telecom and power stops (see hero.css) · vantage: terrain/steel
  * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the three layers could read as generic infrastructure; named them as Colombian energy lines, telecom masts and river basins and tied the callouts to the real layers */
 @import "tailwindcss";
@@ -75,30 +75,6 @@ select.input option { background: var(--color-paper-2); color: var(--color-ink);
 .vx-notice--ok { border-color: var(--color-success); color: var(--color-success); }
 .vx-notice--err { border-color: var(--color-error); color: var(--color-error); }
 
-.vx-switch {
-  width: 100%;
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);
-  min-height: 48px; padding: var(--space-sm) 0; background: none; border: 0;
-  border-top: var(--rule-hair) solid var(--color-rule-2);
-  color: var(--color-ink-2); font: 400 var(--text-sm)/1.25 var(--font-body); font-variation-settings: "SHRP" 0;
-  text-align: left; cursor: pointer;
-  transition: color var(--dur-short) var(--ease-out);
-}
-.vx-switch:hover { color: var(--color-ink); }
-.vx-switch[aria-checked="false"] { color: var(--color-muted); }
-.vx-switch__track {
-  position: relative; flex: none; width: 34px; height: 18px; border-radius: var(--radius-pill);
-  background: var(--color-paper-3); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule-2);
-  transition: background var(--dur-short) var(--ease-out);
-}
-.vx-switch__track::after {
-  content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%;
-  background: var(--color-muted);
-  transition: transform var(--dur-short) var(--ease-out), background var(--dur-short) var(--ease-out);
-}
-.vx-switch[aria-checked="true"] .vx-switch__track { background: var(--color-accent); box-shadow: none; }
-.vx-switch[aria-checked="true"] .vx-switch__track::after { transform: translateX(16px); background: var(--color-accent-ink); }
-
 /* ---------- cabecera ---------- */
 .vx-header {
   position: fixed; inset: 0 0 auto 0; z-index: var(--z-sticky-nav);
@@ -139,55 +115,7 @@ select.input option { background: var(--color-paper-2); color: var(--color-ink);
 .mobile-link { display: block; padding: var(--space-lg) 0; color: var(--color-ink); font-size: var(--text-3xl); font-weight: 300; letter-spacing: var(--tracking-display); text-decoration: none; }
 .mobile-link.active { color: var(--color-accent); }
 
-/* ---------- hero ---------- */
-.vx-hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: calc(72px + var(--space-xl)) 0 var(--space-2xl); overflow: clip; }
-.vx-hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: stretch; min-height: calc(100svh - 72px - var(--space-3xl)); }
-.vx-hero__copy { position: relative; z-index: var(--z-raised); grid-column: 1 / 7; align-self: center; }
-.vx-layers-wrap { position: relative; z-index: var(--z-raised); grid-column: 9 / 13; align-self: end; background: color-mix(in oklab, var(--color-paper) 88%, transparent); }
-.vx-hero h1 { overflow-wrap: break-word; min-width: 0; max-width: none; font-size: clamp(2rem, 1.35rem + 2.9vw, 4.25rem); }
-.vx-hero .lead { margin-top: var(--space-lg); color: var(--color-ink-2); font-weight: 300; }
-.vx-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
-
-.vx-stats { display: flex; flex-wrap: wrap; gap: var(--space-md) 0; width: fit-content; max-width: 100%; margin: var(--space-xl) 0 0; padding: var(--space-md) var(--space-lg); }
-.vx-stats > div { display: grid; gap: var(--space-3xs); padding-inline: var(--space-lg); }
-.vx-stats > div:first-child { padding-inline-start: 0; }
-.vx-stats > div:last-child { padding-inline-end: 0; }
-.vx-stats > div + div { border-inline-start: var(--rule-hair) solid var(--color-rule-2); }
-.vx-stats > div[hidden] { display: none; }
-.vx-stats dt { font-size: var(--text-sm); color: var(--color-muted); }
-.vx-stats dd { margin: 0; font-size: var(--text-xl); font-weight: 400; line-height: 1.1; color: var(--color-ink); font-variant-numeric: tabular-nums; }
-
-/* la nube cubre el hero y se disuelve hacia el texto y hacia abajo */
-.vx-cloud { position: absolute; inset: 0; z-index: 0; -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 18%, var(--color-ink) 46%), linear-gradient(to bottom, var(--color-ink) 78%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, transparent 18%, var(--color-ink) 46%), linear-gradient(to bottom, var(--color-ink) 78%, transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect; }
-.vx-cloud canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1600ms var(--ease-out); }
-.vx-cloud[data-ready="true"] canvas { opacity: 1; }
-.vx-layers { display: grid; list-style: none; margin: 0; padding: 0; border-bottom: var(--rule-hair) solid var(--color-rule-2); }
-@media (max-width: 75rem) { .vx-layers-wrap { grid-column: 8 / 13; } }
-@media (max-width: 60rem) {
-  .vx-hero { align-items: flex-start; }
-  .vx-hero__grid { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--space-xl); }
-  .vx-hero__copy, .vx-layers-wrap { grid-column: 1; }
-  .vx-cloud { position: relative; inset: auto; height: 380px; -webkit-mask-image: none; mask-image: none; margin-inline: calc(var(--gutter) * -1); }
-  .vx-layers-wrap { background: none; }
-  .vx-stats > div { padding-inline: var(--space-md); }
-}
-@media (max-width: 40rem) {
-  .vx-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-  .vx-stats > div, .vx-stats > div:first-child, .vx-stats > div:last-child { padding-inline: var(--space-md) 0; }
-  .vx-stats > div + div { border-inline-start: 0; }
-  .vx-stats > div:nth-child(even) { border-inline-start: var(--rule-hair) solid var(--color-rule-2); }
-  .vx-switch { min-height: 44px; padding-block: var(--space-xs); }
-}
-
-.vx-callout { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity var(--dur-long) var(--ease-out); z-index: var(--z-raised); }
-.vx-callout[data-on="true"] { opacity: 1; }
-.vx-callout__dot { position: absolute; width: 8px; height: 8px; margin: calc(var(--space-2xs) * -1) 0 0 calc(var(--space-2xs) * -1); border-radius: 50%; background: var(--color-ink); }
-.vx-callout__line { position: absolute; left: 0; bottom: 0; width: var(--rule-hair); height: 44px; background: var(--color-ink-2); }
-.vx-callout__card { position: absolute; left: calc(var(--rule-hair) * -1); bottom: 44px; display: grid; gap: var(--space-3xs); padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-sm); white-space: nowrap; background: color-mix(in oklab, var(--color-paper) 82%, transparent); border-inline-start: var(--rule-hair) solid var(--color-ink-2); }
-.vx-callout__card b { font-size: var(--text-sm); font-weight: 400; color: var(--color-ink); }
-.vx-callout__card small { font-size: var(--text-xs); color: var(--color-muted); }
-.vx-callout[data-hot="true"] .vx-callout__dot, .vx-callout[data-hot="true"] .vx-callout__line { background: var(--color-accent); }
-.vx-callout[data-hot="true"] .vx-callout__card { border-inline-start-color: var(--color-accent); }
+/* ---------- hero: ver hero.css ---------- */
 
 /* ---------- secciones ---------- */
 .section { padding-block: var(--section-gap); }
@@ -439,5 +367,4 @@ html.js [data-animate].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html.js [data-animate] { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
-  .vx-cloud canvas { opacity: 1; }
 }
