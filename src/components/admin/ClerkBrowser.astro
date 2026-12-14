@@ -1,0 +1,32 @@
+---
+/**
+ * ClerkJS en el navegador, solo para las páginas del panel (cerrar sesión, renovar la sesión).
+ * La integración @clerk/astro lo inyectaba en todas las páginas (~130 KB en la web pública);
+ * astro.config.mjs desactiva esa inyección y el middleware del servidor sigue protegiendo igual.
+ */
+const key: string = import.meta.env.PUBLIC_CLERK_PUBLISHABLE_KEY ?? "";
+// La clave publicable es pk_(test|live)_<base64("<frontend-api>$")>.
+const encoded = key.split("_")[2] ?? "";
+const frontendApi = encoded ? atob(encoded).replace(/\$$/, "") : "";
+---
+<script is:inline>
+  window.__clerkReady = new Promise((resolve, reject) => {
+    window.__clerkResolve = resolve;
+    window.__clerkReject = reject;
+  });
+  window.profusoSignOut = async () => {
+    const clerk = await window.__clerkReady;
+    await clerk.signOut({ redirectUrl: "/" });
+  };
+</script>
+{frontendApi && (
+  <script
+    is:inline
+    async
+    crossorigin="anonymous"
+    data-clerk-publishable-key={key}
+    src={`https://${frontendApi}/npm/@clerk/clerk-js@6/dist/clerk.browser.js`}
+    onload="window.Clerk.load().then(() => window.__clerkResolve(window.Clerk), window.__clerkReject)"
+    onerror="window.__clerkReject(new Error('ClerkJS no cargó'))"
+  ></script>
+)}

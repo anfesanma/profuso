@@ -1,3 +1,4 @@
+import { avifOf } from "@lib/media";
 import * as React from "react";
 
 /* ── fila curva de imágenes ──────────────────────────────────────
@@ -106,7 +107,17 @@ export function TiltedGridHero({
   // Al cambiar la lista (p. ej. un filtro) cada ficha vuelve a su primera foto.
   React.useEffect(() => {
     setShown({});
-    for (const { src } of images) new Image().src = src;
+    // Precarga el mismo archivo que elegirá <picture>. Con type="image/avif" el navegador
+    // ignora la precarga si no admite AVIF (entonces la foto WebP se pide al mostrarse).
+    const links = images.map(({ src }) => {
+      const link = document.createElement("link");
+      const avif = avifOf(src);
+      Object.assign(link, { rel: "preload", as: "image", href: avif ?? src });
+      if (avif) link.type = "image/avif";
+      document.head.append(link);
+      return link;
+    });
+    return () => links.forEach((link) => link.remove());
   }, [images]);
 
   const { columns, sweep, unit, limit } = layout ?? measure(1200, 560, tileHeight, aspectRatio, gap, bend);
@@ -195,6 +206,8 @@ export function TiltedGridHero({
                   }}
                 >
                   {img ? (
+                    <picture data-avif>
+                    {avifOf(img.src) && <source type="image/avif" srcSet={avifOf(img.src)} />}
                     <img
                       src={img.src}
                       alt=""
@@ -204,6 +217,7 @@ export function TiltedGridHero({
                       className="absolute top-0 max-w-none object-cover"
                       style={{ left: u(-k * share), width: u(aspectRatio), height: u(1) }}
                     />
+                    </picture>
                   ) : null}
                 </div>
               ))}

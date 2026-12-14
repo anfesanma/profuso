@@ -10,7 +10,7 @@ export const progress = (top: number, height: number, stageHeight: number) =>
 export function mountScene(root: HTMLElement, paint: (p: number) => void, reset: () => void = () => {}) {
   const stage = root.querySelector<HTMLElement>("[data-stage]");
   if (!stage) throw new Error("Falta [data-stage] en la escena");
-  const mq = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 30rem)");
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 30rem), (max-width: 56rem)");
   let frame = 0;
   let active = false;
 

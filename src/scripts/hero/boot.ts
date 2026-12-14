@@ -1,6 +1,6 @@
 /**
  * Arranque del hero 3D (compatible con ClientRouter).
- * three.js se descarga solo cuando hay recorrido: con movimiento reducido o pantallas
+ * three.js se descarga solo cuando hay recorrido: con movimiento reducido, teléfonos o pantallas
  * muy bajas queda el póster y no se pide nada más.
  */
 export {};
@@ -11,7 +11,7 @@ declare global {
   }
 }
 
-const noTour = () => window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 30rem)").matches;
+const noTour = () => window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 30rem), (max-width: 56rem)").matches;
 let generation = 0;
 
 async function boot() {

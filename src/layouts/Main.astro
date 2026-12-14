@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import { getSecret } from "astro:env/server";
 import "../styles/vantage.css";
 import Header from "@components/layout/Header.astro";
@@ -70,10 +71,8 @@ const maintenanceMode = getSecret("MAINTENANCE_MODE") === "true";
 
     <ClientRouter />
 
-    <!-- Geologica (con esquinas afiladas, eje SHRP) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet" />
+    <!-- Geologica (con esquinas afiladas, eje SHRP), alojada en el sitio: ver fonts en astro.config.mjs -->
+    <Font cssVariable="--font-geologica" preload />
     <script is:inline>
       // Tema: "light" | "dark" | "system" (por defecto). Se aplica antes de pintar para evitar parpadeo.
       (function () {
