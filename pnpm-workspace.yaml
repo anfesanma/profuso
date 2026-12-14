@@ -1,2 +1,4 @@
-onlyBuiltDependencies:
-  - '@clerk/shared'
+# Scripts de instalación permitidos (pnpm 11+). Todo lo que no aparece aquí no ejecuta scripts.
+allowBuilds:
+  '@clerk/shared': true
+  esbuild: false

@@ -5,7 +5,8 @@ import {
   updateContactInfo,
   deleteContactInfo,
 } from "@lib/repositories/contactRepository";
-import { contactInfoSchema } from "@lib/models";
+import { contactInfoSchema, parsePatch } from "@lib/models";
+import { requireAdmin } from "@lib/auth";
 
 export const GET: APIRoute = async ({ params }) => {
   try {
@@ -38,7 +39,10 @@ export const GET: APIRoute = async ({ params }) => {
   }
 };
 
-export const PUT: APIRoute = async ({ params, request }) => {
+export const PUT: APIRoute = async ({ params, request, locals }) => {
+  const denied = requireAdmin(locals);
+  if (denied) return denied;
+
   try {
     const { id } = params;
     if (!id || !ObjectId.isValid(id)) {
@@ -49,7 +53,7 @@ export const PUT: APIRoute = async ({ params, request }) => {
     }
 
     const body = await request.json();
-    const validated = contactInfoSchema.partial().parse(body);
+    const validated = parsePatch(contactInfoSchema, body);
     const updated = await updateContactInfo(id, validated);
 
     if (!updated) {
@@ -66,7 +70,7 @@ export const PUT: APIRoute = async ({ params, request }) => {
   } catch (error: any) {
     console.error("Error updating contact info:", error);
     if (error.name === "ZodError") {
-      return new Response(JSON.stringify({ error: "Datos inválidos", details: error.errors }), {
+      return new Response(JSON.stringify({ error: "Datos inválidos", details: error.issues }), {
         status: 400,
         headers: { "Content-Type": "application/json" },
       });
@@ -78,7 +82,10 @@ export const PUT: APIRoute = async ({ params, request }) => {
   }
 };
 
-export const DELETE: APIRoute = async ({ params }) => {
+export const DELETE: APIRoute = async ({ params, locals }) => {
+  const denied = requireAdmin(locals);
+  if (denied) return denied;
+
   try {
     const { id } = params;
     if (!id || !ObjectId.isValid(id)) {

@@ -1,9 +1,13 @@
 ---
 import Layout from '@layouts/Admin.astro'
 import AdminDashboard from '@components/admin/AdminDashboard'
-const { isAuthenticated } = Astro.locals.auth()
+import { checkAdmin } from '@lib/auth'
 
-if (!isAuthenticated) Astro.redirect('/login')
+const access = checkAdmin(Astro.locals)
+if (!access.ok) {
+  if (access.status === 401) return Astro.locals.auth().redirectToSignIn({ returnBackUrl: Astro.request.url })
+  return new Response(access.reason, { status: 403 })
+}
 ---
 
 <Layout title="Panel de Administración - PROFUSO">

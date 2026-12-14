@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { createService, getAllServices } from "@lib/repositories/serviceRepository";
 import { serviceSchema } from "@lib/models";
+import { requireAdmin } from "@lib/auth";
 
 // GET /api/services → listar servicios
 export const GET: APIRoute = async () => {
@@ -19,7 +20,10 @@ export const GET: APIRoute = async () => {
 };
 
 // POST /api/services → crear servicio
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, locals }) => {
+  const denied = requireAdmin(locals);
+  if (denied) return denied;
+
   try {
     const json = await request.json();
 
@@ -38,7 +42,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     // Errores de validación
     if (error.name === "ZodError") {
-      return new Response(JSON.stringify({ error: error.errors }), {
+      return new Response(JSON.stringify({ error: error.issues }), {
         status: 400,
       });
     }

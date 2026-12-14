@@ -1,7 +1,11 @@
 import type { APIRoute } from "astro";
 import { uploadImage, deleteImage } from "@lib/repositories/uploadRepository";
+import { requireAdmin } from "@lib/auth";
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, locals }) => {
+  const denied = requireAdmin(locals);
+  if (denied) return denied;
+
   try {
     const data = await request.formData();
     const file = data.get("file") as Blob | null;
@@ -29,7 +33,10 @@ export const POST: APIRoute = async ({ request }) => {
   }
 };
 
-export const DELETE: APIRoute = async ({ request }) => {
+export const DELETE: APIRoute = async ({ request, locals }) => {
+  const denied = requireAdmin(locals);
+  if (denied) return denied;
+
   try {
     const { url } = await request.json();
     await deleteImage(url);

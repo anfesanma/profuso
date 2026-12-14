@@ -45,6 +45,17 @@ export const socialLinkSchema = z.object({
   order: z.number().default(0),
 });
 
+/**
+ * Validación de actualizaciones parciales (PUT).
+ * En Zod 4 los .default() se aplican también en .partial(): sin este filtro, actualizar
+ * solo el título vaciaría las imágenes o cambiaría el área. Solo se conservan los campos enviados.
+ */
+export function parsePatch<T extends z.ZodObject>(schema: T, data: unknown): Partial<z.output<T>> {
+  const parsed = schema.partial().parse(data) as Record<string, unknown>;
+  const sent = data && typeof data === "object" ? new Set(Object.keys(data)) : new Set<string>();
+  return Object.fromEntries(Object.entries(parsed).filter(([key]) => sent.has(key))) as Partial<z.output<T>>;
+}
+
 /* ------------------- TYPES ------------------- */
 
 export interface Service {

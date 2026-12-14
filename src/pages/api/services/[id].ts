@@ -5,7 +5,8 @@ import {
   updateServiceById,
   deleteServiceById
 } from "@lib/repositories/serviceRepository";
-import { serviceSchema } from "@lib/models";
+import { serviceSchema, parsePatch } from "@lib/models";
+import { requireAdmin } from "@lib/auth";
 
 // GET /api/services/:id → obtener un servicio
 export const GET: APIRoute = async ({ params }) => {
@@ -28,7 +29,10 @@ export const GET: APIRoute = async ({ params }) => {
 };
 
 // PUT /api/services/:id → actualizar servicio
-export const PUT: APIRoute = async ({ params, request }) => {
+export const PUT: APIRoute = async ({ params, request, locals }) => {
+  const denied = requireAdmin(locals);
+  if (denied) return denied;
+
   try {
     const { id } = params;
     if (!id || !ObjectId.isValid(id)) {
@@ -38,7 +42,7 @@ export const PUT: APIRoute = async ({ params, request }) => {
     const json = await request.json();
 
     // Validación de los datos entrantes
-    const parsed = serviceSchema.partial().parse(json);
+    const parsed = parsePatch(serviceSchema, json);
 
     const success = await updateServiceById(id, parsed);
 
@@ -51,7 +55,7 @@ export const PUT: APIRoute = async ({ params, request }) => {
     console.error("PUT /api/services/:id error:", error);
 
     if (error.name === "ZodError") {
-      return new Response(JSON.stringify({ error: error.errors }), { status: 400 });
+      return new Response(JSON.stringify({ error: error.issues }), { status: 400 });
     }
 
     return new Response(JSON.stringify({ error: "Error al actualizar servicio" }), { status: 500 });
@@ -59,7 +63,10 @@ export const PUT: APIRoute = async ({ params, request }) => {
 };
 
 // DELETE /api/services/:id → eliminar servicio
-export const DELETE: APIRoute = async ({ params }) => {
+export const DELETE: APIRoute = async ({ params, locals }) => {
+  const denied = requireAdmin(locals);
+  if (denied) return denied;
+
   try {
     const { id } = params;
     if (!id || !ObjectId.isValid(id)) {

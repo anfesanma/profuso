@@ -1,11 +1,13 @@
 import { MongoClient, ServerApiVersion, type Db } from "mongodb";
+import { getSecret } from "astro:env/server";
 
-const uri = process.env.MONGODB_URI || import.meta.env.MONGODB_URI;
-const dbName = process.env.MONGODB_DB_NAME || import.meta.env.MONGODB_DB_NAME || "profuso";
+const mongoUri = getSecret("MONGODB_URI");
+const dbName = getSecret("MONGODB_DB_NAME") || "profuso";
 
-if (!uri) {
+if (!mongoUri) {
   throw new Error("MONGODB_URI is not set in .env");
 }
+const uri: string = mongoUri;
 
 let cachedClient: MongoClient | null = null;
 let cachedDb: Db | null = null;

@@ -3,6 +3,8 @@
  * three.js se descarga solo cuando hay recorrido: con movimiento reducido o pantallas
  * muy bajas queda el póster y no se pide nada más.
  */
+export {};
+
 declare global {
   interface Window {
     __vxHero?: () => void;

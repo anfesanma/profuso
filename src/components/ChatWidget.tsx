@@ -109,7 +109,7 @@ export default function ChatWidget() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
-  const reconnectTimerRef = useRef<ReturnType<typeof setTimeout>>();
+  const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // ── Auto-scroll ──
   useEffect(() => {
@@ -333,7 +333,6 @@ export default function ChatWidget() {
 
   // ── Render a single message ──
   function renderMessage(msg: ChatMessage) {
-    const isUser = msg.sender === "user";
 
     // Media rendering
     if (msg.type === "image") {

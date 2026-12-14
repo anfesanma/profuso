@@ -163,7 +163,11 @@ export function TiltedGridHero({
                 width: u(aspectRatio),
                 height: u(1),
                 transformStyle: "preserve-3d",
-                animation: `${orbit} ${duration}s linear ${-t * speed}s infinite`,
+                animationName: orbit,
+                animationDuration: `${duration}s`,
+                animationTimingFunction: "linear",
+                animationDelay: `${-t * speed}s`,
+                animationIterationCount: "infinite",
                 animationPlayState: paused ? "paused" : "running",
               }}
               onAnimationIteration={(e) => {

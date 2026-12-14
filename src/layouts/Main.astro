@@ -1,4 +1,5 @@
 ---
+import { getSecret } from "astro:env/server";
 import "../styles/vantage.css";
 import Header from "@components/layout/Header.astro";
 import Footer from "@components/layout/Footer.astro";
@@ -35,7 +36,7 @@ const canonical = new URL(Astro.url.pathname, SITE_URL).toString();
 const ogImage = absoluteUrl(image);
 const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
-const maintenanceMode = (process.env.MAINTENANCE_MODE || import.meta.env.MAINTENANCE_MODE) === "true";
+const maintenanceMode = getSecret("MAINTENANCE_MODE") === "true";
 ---
 
 <html lang="es-CO" class="scroll-smooth" data-theme="dark">

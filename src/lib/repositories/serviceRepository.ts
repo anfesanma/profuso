@@ -6,6 +6,7 @@ import {
   serviceSchema,
   withTimestamps,
   updateTimestamp,
+  parsePatch,
 } from "../models";
 
 // Obtener todos los servicios
@@ -42,7 +43,7 @@ export async function updateServiceById(
   id: string,
   data: unknown
 ): Promise<boolean> {
-  const parsed = serviceSchema.partial().parse(data);
+  const parsed = parsePatch(serviceSchema, data);
   const updateData = updateTimestamp(parsed);
   const db = await getDatabase();
   const result = await db.collection<Service>(COLLECTIONS.SERVICES).updateOne(

@@ -6,6 +6,7 @@ import {
   projectSchema,
   withTimestamps,
   updateTimestamp,
+  parsePatch,
 } from "../models";
 
 // Obtener todos los proyectos
@@ -40,7 +41,7 @@ export async function updateProjectById(
   id: string,
   data: unknown
 ): Promise<boolean> {
-  const parsed = projectSchema.partial().parse(data);
+  const parsed = parsePatch(projectSchema, data);
   const updateData = updateTimestamp(parsed);
   const db = await getDatabase();
   const result = await db.collection<Project>(COLLECTIONS.PROJECTS).updateOne(

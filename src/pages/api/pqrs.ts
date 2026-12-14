@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import nodemailer from "nodemailer";
+import { getSecret } from "astro:env/server";
 
 // Función helper para crear el HTML del email
 function createEmailTemplate(content: string, isAdmin: boolean = false): string {
@@ -325,8 +326,8 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     // Validación de variables de entorno
-    const smtpUser = process.env.SMTP_USER || import.meta.env.SMTP_USER;
-    const smtpPass = process.env.SMTP_PASS || import.meta.env.SMTP_PASS;
+    const smtpUser = getSecret("SMTP_USER");
+    const smtpPass = getSecret("SMTP_PASS");
     
     if (!smtpUser || !smtpPass) {
       console.error("Faltan credenciales SMTP en las variables de entorno");
@@ -478,7 +479,7 @@ export const POST: APIRoute = async ({ request }) => {
     // Enviar correo al administrador
     await transporter.sendMail({
       from: `"Sistema PQRs PROFUSO" <${smtpUser}>`,
-      to: process.env.ADMIN_EMAIL || import.meta.env.ADMIN_EMAIL || "piposanchezman@gmail.com",
+      to: getSecret("ADMIN_EMAIL") || "piposanchezman@gmail.com",
       replyTo: email,
       subject: `🔔 Nueva PQR [${radicado}] - ${typeName}: ${subject}`,
       html: createEmailTemplate(adminContent, true),

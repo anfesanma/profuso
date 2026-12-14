@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getAllContactInfo, createContactInfo } from "@lib/repositories/contactRepository";
 import { contactInfoSchema } from "@lib/models";
+import { requireAdmin } from "@lib/auth";
 
 export const GET: APIRoute = async () => {
   try {
@@ -18,7 +19,10 @@ export const GET: APIRoute = async () => {
   }
 };
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, locals }) => {
+  const denied = requireAdmin(locals);
+  if (denied) return denied;
+
   try {
     const body = await request.json();
     const validated = contactInfoSchema.parse(body);
@@ -31,7 +35,7 @@ export const POST: APIRoute = async ({ request }) => {
   } catch (error: any) {
     console.error("Error creating contact info:", error);
     if (error.name === "ZodError") {
-      return new Response(JSON.stringify({ error: "Datos inválidos", details: error.errors }), {
+      return new Response(JSON.stringify({ error: "Datos inválidos", details: error.issues }), {
         status: 400,
         headers: { "Content-Type": "application/json" },
       });

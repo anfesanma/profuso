@@ -49,7 +49,7 @@ function getHeaderElements(): HeaderElements {
  * Abre el menú móvil
  */
 function openMenu(elements: HeaderElements): void {
-  const { menu, overlay, header } = elements;
+  const { menu, overlay } = elements;
 
   if (menu) {
     menu.style.transform = "translateY(0)";
@@ -66,7 +66,7 @@ function openMenu(elements: HeaderElements): void {
  * Cierra el menú móvil
  */
 function closeMenu(elements: HeaderElements): void {
-  const { menu, overlay, header } = elements;
+  const { menu, overlay } = elements;
 
   if (menu) {
     menu.style.transform = "translateY(-100%)";
