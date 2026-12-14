@@ -1,17 +1,21 @@
 # =============================================================================
-# Node 24 LTS + pnpm 12 (CLI nativo). La versión de pnpm sale de "packageManager".
+# Node 24 LTS + pnpm 12 (CLI nativo).
+# La versión de pnpm se fija en un solo sitio: "packageManager" de package.json (pnpm@12.29.0).
 # =============================================================================
 ARG NODE_IMAGE=node:24-alpine
-ARG PNPM_VERSION=12.29.0
 
 # =============================================================================
 # STAGE 1: Dependencias y build
 # =============================================================================
 FROM ${NODE_IMAGE} AS builder
-ARG PNPM_VERSION
 WORKDIR /app
-RUN npm install -g pnpm@${PNPM_VERSION} && pnpm --version
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# Instala exactamente la versión fijada y falla si no es una versión exacta (x.y.z).
+RUN PNPM_VERSION=$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]") \
+    && echo "$PNPM_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' \
+    && npm install -g "pnpm@$PNPM_VERSION" \
+    && test "$(pnpm --version)" = "$PNPM_VERSION" \
+    && echo "pnpm $PNPM_VERSION"
 RUN pnpm install --frozen-lockfile
 COPY . .
 # Al compilar solo se usan las variables públicas (PUBLIC_*). Los secretos llegan en tiempo
