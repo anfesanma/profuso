@@ -17,6 +17,8 @@ export type AdminCheck =
   | { ok: false; status: 403; reason: string };
 
 export function checkAdmin(locals: Locals): AdminCheck {
+  // Sin el middleware de Clerk (ruta fuera de src/middleware.ts) no hay sesión: se deniega.
+  if (typeof locals.auth !== "function") return { ok: false, status: 401, reason: "Inicia sesión para continuar" };
   const { isAuthenticated, orgId, orgRole } = locals.auth();
   if (!isAuthenticated) return { ok: false, status: 401, reason: "Inicia sesión para continuar" };
   const org = allowedOrgId();

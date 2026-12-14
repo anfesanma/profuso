@@ -1,5 +1,6 @@
 ---
 import { SHOW_PROJECTS } from "@lib/features";
+import SocialLinks from "@components/SocialLinks.astro";
 const currentYear = new Date().getFullYear();
 ---
 
@@ -14,6 +15,8 @@ const currentYear = new Date().getFullYear();
           Garzón: Calle 1 # 2A-22<br />
           <a href="https://wa.me/573208554400">320 855 4400</a>, <a href="mailto:gerencia@profuso.co">gerencia@profuso.co</a>
         </address>
+        <p class="vx-footer__follow">Síguenos en redes</p>
+        <SocialLinks variant="labeled" />
       </div>
 
       <nav aria-label="Secciones">

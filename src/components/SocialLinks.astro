@@ -1,0 +1,28 @@
+---
+import { SOCIAL_PROFILES } from "@lib/social";
+
+interface Props {
+  /** "labeled": botón con nombre de la red. "icons": solo íconos circulares. */
+  variant?: "labeled" | "icons";
+  class?: string;
+}
+const { variant = "labeled", class: className = "" } = Astro.props;
+---
+
+<ul class:list={["vx-follow", `vx-follow--${variant}`, className]} aria-label="Redes sociales de PROFUSO">
+  {SOCIAL_PROFILES.map((s) => (
+    <li>
+      <a
+        href={s.url}
+        target="_blank"
+        rel="noopener noreferrer me"
+        class={variant === "labeled" ? "btn btn--line btn--sm" : undefined}
+        aria-label={`${s.name} de PROFUSO (abre en una pestaña nueva)`}
+        title={`${s.name}: ${s.handle}`}
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.svg} />
+        {variant === "labeled" && <span>{s.name}</span>}
+      </a>
+    </li>
+  ))}
+</ul>

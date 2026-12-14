@@ -3,11 +3,20 @@ import { Icon } from "@iconify/react";
 import { useFetchData } from "@lib/hooks/useFetchData";
 import { reserveWhatsAppWindow, sendToWhatsApp, postWithTimeout } from "@lib/whatsapp";
 import type { Service, ContactInfo as ContactInfoType, SocialLink as SocialLinkType } from "@lib/models";
+import { SOCIAL_PROFILES, isOfficialNetwork } from "@lib/social";
 
-export default function Contact() {
-  const { data: services, loading: servicesLoading } = useFetchData<Service>("/api/services");
-  const { data: contactInfo } = useFetchData<ContactInfoType>("/api/contact-info");
-  const { data: socialLinks } = useFetchData<SocialLinkType>("/api/social-links");
+interface Props {
+  initialServices?: Service[];
+  initialContactInfo?: ContactInfoType[];
+  initialSocialLinks?: SocialLinkType[];
+}
+
+export default function Contact({ initialServices, initialContactInfo, initialSocialLinks }: Props) {
+  const { data: services, loading: servicesLoading } = useFetchData<Service>("/api/services", initialServices);
+  const { data: contactInfo } = useFetchData<ContactInfoType>("/api/contact-info", initialContactInfo);
+  const { data: dbSocialLinks } = useFetchData<SocialLinkType>("/api/social-links", initialSocialLinks);
+  // Instagram y Facebook oficiales siempre; de la base, solo otras redes que el panel agregue.
+  const extraSocialLinks = dbSocialLinks.filter((s) => !isOfficialNetwork(s.url));
   
   const [formData, setFormData] = useState({
     name: "",
@@ -107,22 +116,43 @@ export default function Contact() {
             </ul>
           )}
 
-          {socialLinks.length > 0 && (
-            <div className="vx-social">
-              {socialLinks.map((social, i) => (
-                <a
-                  key={social._id ? social._id.toString() : i}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={social.name}
-                  aria-label={social.name}
-                >
-                  <Icon icon={social.icon} width={20} height={20} />
-                </a>
-              ))}
-            </div>
-          )}
+          <div className="vx-social" aria-label="Redes sociales de PROFUSO">
+            {SOCIAL_PROFILES.map((social) => (
+              <a
+                key={social.id}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer me"
+                title={`${social.name}: ${social.handle}`}
+                aria-label={`${social.name} de PROFUSO (abre en una pestaña nueva)`}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width={20}
+                  height={20}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  dangerouslySetInnerHTML={{ __html: social.svg }}
+                />
+              </a>
+            ))}
+            {extraSocialLinks.map((social, i) => (
+              <a
+                key={social._id ? social._id.toString() : i}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={social.name}
+                aria-label={social.name}
+              >
+                <Icon icon={social.icon} width={20} height={20} />
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* Formulario */}

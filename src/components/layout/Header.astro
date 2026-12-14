@@ -1,5 +1,6 @@
 ---
 import { SHOW_PROJECTS } from "@lib/features";
+import SocialLinks from "@components/SocialLinks.astro";
 const allLinks = [
   { href: "/#services", label: "Servicios" },
   { href: "/#projects", label: "Proyectos" },
@@ -46,6 +47,7 @@ const links = allLinks.filter((l) => SHOW_PROJECTS || l.href !== "/#projects");
   <ul>
     {links.map((l) => <li><a href={l.href} class="navlink mobile-link">{l.label}</a></li>)}
   </ul>
+  <SocialLinks variant="icons" class="vx-mobile__social" />
 </aside>
 
 <script>

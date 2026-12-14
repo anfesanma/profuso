@@ -10,21 +10,37 @@ import PQRs from "@components/sections/PQRs";
 import Gallery from "@components/sections/Gallery";
 import { organizationSchema } from "@lib/seo";
 import { getAllSocialLinks } from "@lib/repositories/socialRepository";
+import { getAllServices } from "@lib/repositories/serviceRepository";
+import { getAllContactInfo } from "@lib/repositories/contactRepository";
+import { SOCIAL_PROFILES, profileKey } from "@lib/social";
 
-// Redes sociales de la base de datos como sameAs; si la base no responde, la página sigue.
-let sameAs: string[] = [];
-try {
-  sameAs = (await getAllSocialLinks()).map((s) => s.url).filter((u) => /^https?:\/\//.test(u));
-} catch {}
+// Los datos de las islas se leen aquí, en paralelo, y llegan en el HTML: el navegador no espera a
+// hidratar React y luego llamar a la API. Si la base no responde, cada isla los pide como antes.
+// JSON ida y vuelta: las islas reciben lo mismo que da la API (ObjectId y Date como texto).
+const plain = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
+const [servicesRes, contactRes, socialRes] = await Promise.allSettled([
+  getAllServices(),
+  getAllContactInfo(),
+  getAllSocialLinks(),
+]);
+const services = servicesRes.status === "fulfilled" ? plain(servicesRes.value) : undefined;
+const contactInfo = contactRes.status === "fulfilled" ? plain(contactRes.value) : undefined;
+const socialLinks = socialRes.status === "fulfilled" ? plain(socialRes.value) : undefined;
+
+// Redes oficiales más las de la base, sin repetir, como sameAs para Google.
+const seen = new Set<string>();
+const sameAs = [...SOCIAL_PROFILES.map((s) => s.url), ...(socialLinks ?? []).map((s) => s.url)]
+  .filter((u) => /^https?:\/\//.test(u))
+  .filter((u) => !seen.has(profileKey(u)) && !!seen.add(profileKey(u)));
 ---
 <Layout jsonLd={organizationSchema(sameAs)}>
   <div id="page-content">
     <Hero />
-    <Services client:idle />
+    <Services client:idle initial={services} />
     <Gallery client:visible />
     {SHOW_PROJECTS && <Projects client:idle />}
     <About />
-    <Contact client:idle />
+    <Contact client:idle initialServices={services} initialContactInfo={contactInfo} initialSocialLinks={socialLinks} />
     <PQRs client:idle />
   </div>
 

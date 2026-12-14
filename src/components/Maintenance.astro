@@ -13,8 +13,8 @@ const contactInfo = [
 ];
 
 const socialLinks = [
-  { name: "Facebook", color: "hover:bg-blue-600", icon: "mdi:facebook", url: "#" },
-  { name: "Instagram", color: "hover:bg-pink-600", icon: "mdi:instagram", url: "#" },
+  { name: "Facebook", color: "hover:bg-blue-600", icon: "mdi:facebook", url: "https://www.facebook.com/share/19kFquFQ2W/" },
+  { name: "Instagram", color: "hover:bg-pink-600", icon: "mdi:instagram", url: "https://www.instagram.com/profusosasbic/" },
 ];
 ---
 
@@ -49,6 +49,9 @@ const socialLinks = [
     {socialLinks.map((social) => (
       <a
         href={social.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={social.name}
         class={`w-10 h-10 rounded-full bg-gray-700/50 flex items-center justify-center text-white text-xl transition-all ${social.color} hover:scale-110`}
         title={social.name}
       >

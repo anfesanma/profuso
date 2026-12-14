@@ -29,8 +29,8 @@
   --color-accent-ink: oklch(18% 0.04 245);
   --color-focus: oklch(74% 0.14 237);
   --color-slot: oklch(21% 0.016 235);
-  --font-display: "Geologica", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Geologica", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geologica), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-geologica), ui-sans-serif, system-ui, sans-serif;
   --radius-card: 4px;
   --radius-pill: 999px;
   --shadow-card: none;

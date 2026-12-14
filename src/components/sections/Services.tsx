@@ -4,8 +4,8 @@ import SectionHeader from "@components/ui/SectionHeader";
 import type { Service } from "@lib/models";
 import { slugify } from "@lib/seo";
 
-export default function Services() {
-  const { data: services, error } = useFetchData<Service>("/api/services");
+export default function Services({ initial }: { initial?: Service[] }) {
+  const { data: services, error } = useFetchData<Service>("/api/services", initial);
   const [active, setActive] = useState(0);
 
   return (
