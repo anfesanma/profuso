@@ -199,6 +199,7 @@ export function TiltedGridHero({
                       src={img.src}
                       alt=""
                       draggable={false}
+                      loading="lazy"
                       decoding="async"
                       className="absolute top-0 max-w-none object-cover"
                       style={{ left: u(-k * share), width: u(aspectRatio), height: u(1) }}
