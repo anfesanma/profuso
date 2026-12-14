@@ -446,7 +446,14 @@ html[data-theme="light"] .vx-proj__img img, html[data-theme="light"] .vx-photo i
 /* revelado: una sola entrada, visible sin JavaScript */
 html.js [data-animate] { opacity: 0; transform: translateY(14px); transition: opacity 700ms var(--ease-out) var(--d, 0ms), transform 700ms var(--ease-out) var(--d, 0ms); }
 html.js [data-animate].is-in { opacity: 1; transform: none; }
+/* Hero: la misma entrada, pero en CSS. Arranca con el primer pintado, sin esperar al JavaScript
+   ni a que hidraten las islas (antes el título aparecía a los ~5 s en móvil lento).
+   Orden: sello BIC, título, texto, botones, cifras; la nube de puntos entra después, sola. */
+@keyframes vx-hero-rise { from { opacity: 0; transform: translateY(14px); } }
+html.js .vx-hero [data-animate] { opacity: 1; transform: none; transition: none; animation: vx-hero-rise 700ms var(--ease-out) var(--d, 0ms) both; }
+.vx-cloud canvas { transition-delay: 320ms; }
 @media (prefers-reduced-motion: reduce) {
+  html.js .vx-hero [data-animate] { animation: none; }
   html.js [data-animate] { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
   .vx-cloud canvas { opacity: 1; }
